@@ -17,15 +17,15 @@ services** from an **organization** developer account. Paypadi holds money in wa
 moves it between people, so it is a financial app. A personal developer account cannot
 publish it, whatever the code does. A new build won't fix this.
 
-To fix it:
+To fix it (full steps in [`ORGANIZATION-ACCOUNTS.md`](ORGANIZATION-ACCOUNTS.md)):
 
-1. Get a **D-U-N-S number** for the registered business (CAC-registered company) that
-   runs Paypadi. It's free from Dun & Bradstreet and takes a few days to a few weeks.
-2. Create a Google Play developer account of type **Organization** with that D-U-N-S
-   number, or convert the existing account to an organization account if Play Console
-   offers that for it.
-3. Transfer `app.paypadi` to the organization account (see "Transfer apps to a
-   different developer account" in Play Console Help). The package name, listing,
+1. Register a **private limited company** with CAC. A CAC business name is a sole
+   proprietorship and doesn't qualify.
+2. Get a **D-U-N-S number** for the company. It's free from Dun & Bradstreet and takes
+   a few days to a few weeks.
+3. The owner of the Play Console account that holds `app.paypadi` either changes that
+   account's type to **Organization** (the app stays put), or opens a new organization
+   account and asks Play support to transfer the app to it. The package name, listing,
    reviews and users all move with it.
 4. In the organization account, fill in **App content → Financial features** truthfully
    (digital wallet, peer-to-peer payments), then send the app for review again.
@@ -46,15 +46,16 @@ services, "should be submitted by a legal entity that provides the services, and
 an individual developer". The submissions came from an individual Apple developer
 account. If that is the reason:
 
-1. With the same D-U-N-S number, enroll in the Apple Developer Program **as an
-   organization**. Apple also accepts converting an individual account to an
-   organization through Apple Developer Support.
-2. Transfer the app to the organization's team (App Store Connect → Apps → Paypadi →
-   App Information → Transfer App; see "Transferring an app" in App Store Connect Help).
-3. Expect Apple to ask who holds the money. Have documents ready that show the
+1. With the same limited company and D-U-N-S number, ask Apple Developer Support to
+   **convert the existing individual account to an organization**. Don't enroll a
+   second account: App Store Connect only transfers apps that have had a version
+   approved, and Paypadi hasn't, so a new account couldn't take it over. The request
+   text is in [`ORGANIZATION-ACCOUNTS.md`](ORGANIZATION-ACCOUNTS.md).
+2. Expect Apple to ask who holds the money. Have documents ready that show the
    arrangement with the licensed provider (Paystack, and the bank behind the dedicated
    virtual accounts) and the business registration.
-4. Update the EAS credentials for the new team (`eas credentials`) and build again.
+3. The team ID doesn't change when an account is converted, so the EAS credentials
+   keep working. Build again and submit.
 
 If App Store Connect gives a different guideline, deal with that one. The code fixes
 below cover the other rejections financial apps commonly get.

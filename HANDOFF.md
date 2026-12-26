@@ -52,10 +52,11 @@ Both stores are rejecting the app. **Read `store/README.md`**: it has the reject
 reasons, the steps to fix them and the answers for the store forms.
 
 - **Google Play** (rejected 18 Dec 2026): financial apps must be published from an
-  **organization** developer account. This is an account change (D-U-N-S number, then
-  transfer the app), not a code change.
+  **organization** developer account. This is an account change, not a code change.
 - **App Store** (rejected Sep–Nov 2026): the reason is only shown in App Store Connect.
   Most likely Guideline 5.1.1(ix), the same organization requirement.
+- Both need a CAC **limited company** (a business name doesn't qualify), a D-U-N-S
+  number and a company domain. Step-by-step: `store/ORGANIZATION-ACCOUNTS.md`.
 - Code fixes for review are done (26 Dec 2026): `SYSTEM_ALERT_WINDOW` blocked, 1024 px
   icon, iOS privacy manifest, permission-screen wording, and a support route when
   account deletion is blocked.
