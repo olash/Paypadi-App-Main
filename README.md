@@ -7,6 +7,7 @@ New here? Read `HANDOFF.md` first.
 ```
 app/        the mobile app (Expo project root — run all commands from here)
 recovery/   notes and artifacts from rebuilding this repo after the source was lost
+store/      App Store / Google Play review status, fixes and submission checklist
 BACKEND_CALLS.md   every Supabase table, RPC and edge function the app calls
 brand/      brand book (PDF) and written brand guidelines (Markdown, Word)
 HANDOFF.md  context for whoever picks this up next

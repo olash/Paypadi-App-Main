@@ -122,7 +122,7 @@ export function Scanner({ onClose, initialData }: { onClose?: () => void; initia
           </View>
           <View className="w-full gap-3">
             {permission.canAskAgain ? (
-              <ActionButton label="Allow camera" onPress={requestPermission} />
+              <ActionButton label="Continue" onPress={requestPermission} />
             ) : (
               <ActionButton label="Open Settings" onPress={() => Linking.openSettings()} />
             )}

@@ -40,8 +40,9 @@ Verified: `npx tsc --noEmit` passes, and `npx expo export --platform android` bu
 
 ## Not recovered — get these yourself
 
-- **Icon at full resolution**: `app/assets/images/icon.png` is only 192 px (largest copy in
-  the APK). The App Store needs 1024 px — replace it (your Play listing icon is 512 px).
+- **Icon at full resolution**: the APK only had a 192 px icon. Done on 2026-12-26:
+  `icon.png` (1024 px, no transparency), the adaptive icons and the favicon were rendered
+  again from the vector logo in `app/components/logo-paths.ts`, matching the recovered ones.
 - **Supabase backend** (`supabase/migrations`, functions, `config.toml`): it still lives in your
   Supabase project. Pull it with the Supabase CLI: `supabase link --project-ref pqxenzdifgcizldarwye`
   then `supabase db pull` and `supabase functions download <name>` for each edge function

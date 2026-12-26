@@ -39,7 +39,7 @@ export default function BiometricsOptIn() {
       footer={
         <>
           <ActionButton
-            label={`Enable ${info.label}`}
+            label="Continue"
             loading={busy}
             onPress={async () => {
               setBusy(true);

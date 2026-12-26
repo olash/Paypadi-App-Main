@@ -46,11 +46,25 @@ Core: amber #F39200 and ink #1A1714; Archivo (Regular, Medium, SemiBold, Bold) p
 Archivo Expanded ExtraBold for display; the black "stripe" from the danfo band
 cuts through the "p" symbol. Logo paths are in `app/components/logo-paths.ts`.
 
+## Store review status (December 2026)
+
+Both stores are rejecting the app. **Read `store/README.md`**: it has the rejection
+reasons, the steps to fix them and the answers for the store forms.
+
+- **Google Play** (rejected 18 Dec 2026): financial apps must be published from an
+  **organization** developer account. This is an account change (D-U-N-S number, then
+  transfer the app), not a code change.
+- **App Store** (rejected Sep–Nov 2026): the reason is only shown in App Store Connect.
+  Most likely Guideline 5.1.1(ix), the same organization requirement.
+- Code fixes for review are done (26 Dec 2026): `SYSTEM_ALERT_WINDOW` blocked, 1024 px
+  icon, iOS privacy manifest, permission-screen wording, and a support route when
+  account deletion is blocked.
+
 ## Open items
 
+- Move the app to organization developer accounts on Google Play and Apple (see
+  `store/README.md`), then build and submit again.
 - Test the app on a real iPhone and Android phone before shipping a build from this repo.
-- `app/assets/images/icon.png` was recovered at 192 px only. The website has a
-  512 px copy; the App Store needs 1024 px. Export a 1024 px icon from the logo paths.
 - The business-card and sticker mockups in the brand book use sample names
   (Tolu Adeyemi, Emeka Okafor). Replace them before printing.
 - The danfo photos are CC BY-SA 4.0 from Wikimedia Commons and need their credit

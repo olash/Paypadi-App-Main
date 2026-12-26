@@ -1,4 +1,5 @@
 import { ActionButton } from "@/components/action-button";
+import { LEGAL } from "@/components/brand";
 import { PasswordField } from "@/components/field";
 import { Screen } from "@/components/screen";
 import { Icon } from "@/components/ui/icon";
@@ -6,16 +7,26 @@ import { Text } from "@/components/ui/text";
 import { api } from "@/lib/api";
 import { signOut } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
-import { formatNaira } from "@/lib/format";
+import { formatNaira, formatPhone } from "@/lib/format";
 import { useBalance, useProfile } from "@/lib/queries";
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { AlertTriangleIcon } from "lucide-react-native";
 import * as React from "react";
-import { Alert, View } from "react-native";
+import { Alert, Linking, View } from "react-native";
+
+function deletionRequestEmail(phone: string | undefined) {
+  const subject = encodeURIComponent("Delete my Paypadi account");
+  const body = encodeURIComponent(
+    `Please delete my Paypadi account${phone ? ` (${formatPhone(phone)})` : ""}.`,
+  );
+  return `mailto:${LEGAL.supportEmail}?subject=${subject}&body=${body}`;
+}
 
 export default function DeleteAccount() {
-  const role = useProfile().data?.role;
+  const profile = useProfile().data;
+  const role = profile?.role;
+  const phone = profile?.phone;
   const balance = useBalance().data?.balance ?? 0;
   const blockers = useQuery({ queryKey: ["deletion-blockers"], queryFn: api.deletionBlockers });
   const [password, setPassword] = React.useState("");
@@ -93,6 +104,30 @@ export default function DeleteAccount() {
                 </Text>
               ) : null}
             </View>
+          </View>
+        ) : null}
+        {blocked ? (
+          // Deletion must never be a dead end (App Store 5.1.1(v), Google Play account deletion
+          // policy): if the user can't clear the blockers themselves, support closes the account.
+          <View className="gap-2">
+            <Text className="text-[14px] leading-5 text-muted-foreground">
+              Can't do that? Ask us to close your account instead. We'll confirm it's you, help
+              with any money left in your wallet and delete your account.
+            </Text>
+            <Text
+              accessibilityRole="link"
+              className="text-[14px] font-semibold text-link"
+              onPress={() => Linking.openURL(deletionRequestEmail(phone))}
+            >
+              Email {LEGAL.supportEmail}
+            </Text>
+            <Text
+              accessibilityRole="link"
+              className="text-[14px] font-semibold text-link"
+              onPress={() => Linking.openURL(LEGAL.supportWhatsApp)}
+            >
+              Chat on WhatsApp
+            </Text>
           </View>
         ) : null}
         <PasswordField
