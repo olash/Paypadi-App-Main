@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 17% 95%;
+    --foreground: 30 35% 10%;
+    --card: 0 0% 100%;
+    --primary: 36 100% 48%;
+    --primary-foreground: 30 50% 5%;
+    --secondary: 34 15% 91%;
+    --secondary-foreground: 30 35% 10%;
+    --muted: 34 15% 91%;
+    --muted-foreground: 28 11% 33%;
+    --accent: 28 100% 93%;
+    --accent-foreground: 34 94% 25%;
+    --destructive: 3 61% 44%;
+    --success: 166 88% 25%;
+    --warning: 27 93% 33%;
+    --border: 36 10% 90%;
+    --input: 30 7% 53%;
+    --ring: 34 89% 37%;
+    --link: 34 92% 30%;
+    --ink: 30 13% 9%;
+    --ink-foreground: 36 100% 48%;
+    --radius: 1rem;
+  }
+
+  .dark:root {
+    --background: 30 50% 5%;
+    --foreground: 30 17% 95%;
+    --card: 30 35% 10%;
+    --primary: 36 100% 48%;
+    --primary-foreground: 30 50% 5%;
+    --secondary: 28 23% 16%;
+    --secondary-foreground: 30 17% 95%;
+    --muted: 28 23% 16%;
+    --muted-foreground: 28 8% 63%;
+    --accent: 35 49% 15%;
+    --accent-foreground: 30 99% 72%;
+    --destructive: 6 99% 73%;
+    --success: 163 54% 51%;
+    --warning: 23 91% 64%;
+    --border: 30 16% 25%;
+    --input: 30 9% 44%;
+    --ring: 36 100% 48%;
+    --link: 36 100% 48%;
+    --ink: 30 13% 9%;
+    --ink-foreground: 36 100% 48%;
+  }
+}
+
+/*
+ * Archivo is shipped as one static font file per weight, so the font-weight utilities select
+ * the matching family instead of setting fontWeight (core fontWeight plugin is disabled in
+ * tailwind.config.js).
+ */
+@layer utilities {
+  .font-normal {
+    font-family: "Archivo-Regular";
+  }
+  .font-medium {
+    font-family: "Archivo-Medium";
+  }
+  .font-semibold {
+    font-family: "Archivo-SemiBold";
+  }
+  .font-bold {
+    font-family: "Archivo-Bold";
+  }
+  .font-extrabold {
+    font-family: "ArchivoExpanded-ExtraBold";
+  }
+}
