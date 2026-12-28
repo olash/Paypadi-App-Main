@@ -1,0 +1,156 @@
+[
+  {
+    "name": "flyer-a5-commuter-front",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 154,
+    "h_mm": 216
+  },
+  {
+    "name": "flyer-a5-commuter-back",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 154,
+    "h_mm": 216
+  },
+  {
+    "name": "flyer-a5-driver-front",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 154,
+    "h_mm": 216
+  },
+  {
+    "name": "flyer-a5-driver-back",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 154,
+    "h_mm": 216
+  },
+  {
+    "name": "flyer-a5-campus-front",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 154,
+    "h_mm": 216
+  },
+  {
+    "name": "flyer-a5-campus-back",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 154,
+    "h_mm": 216
+  },
+  {
+    "name": "card-a6-howto-front",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 111,
+    "h_mm": 154
+  },
+  {
+    "name": "card-a6-howto-back",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 111,
+    "h_mm": 154
+  },
+  {
+    "name": "poster-a2-park",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 426,
+    "h_mm": 601.94
+  },
+  {
+    "name": "poster-a3-drivers",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 303,
+    "h_mm": 427.42
+  },
+  {
+    "name": "poster-a3-campus",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 303,
+    "h_mm": 427.42
+  },
+  {
+    "name": "rollup-850x2000",
+    "kind": "print",
+    "bleed_mm": 5,
+    "w_mm": 860,
+    "h_mm": 2010
+  },
+  {
+    "name": "ig-post-launch-1080x1350",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 285.75,
+    "h_mm": 357.19
+  },
+  {
+    "name": "ig-post-how-1080x1350",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 285.75,
+    "h_mm": 357.19
+  },
+  {
+    "name": "ig-post-drivers-1080x1350",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 285.75,
+    "h_mm": 357.19
+  },
+  {
+    "name": "story-launch-1080x1920",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 285.75,
+    "h_mm": 508
+  },
+  {
+    "name": "story-look-for-this-1080x1920",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 285.75,
+    "h_mm": 508
+  },
+  {
+    "name": "x-header-1500x500",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 396.87,
+    "h_mm": 132.29
+  },
+  {
+    "name": "play-feature-1024x500",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 270.93,
+    "h_mm": 132.29
+  },
+  {
+    "name": "email-logo-280x52",
+    "kind": "screen",
+    "bleed_mm": 0,
+    "w_mm": 74.08,
+    "h_mm": 13.76
+  },
+  {
+    "name": "badge-cr80-front",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 60,
+    "h_mm": 92
+  },
+  {
+    "name": "badge-cr80-back",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 60,
+    "h_mm": 92
+  }
+]

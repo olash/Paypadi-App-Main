@@ -1,0 +1,3 @@
+# Driver exports hold real names and account ids. Keep them off GitHub.
+*.csv
+!sample-drivers.csv

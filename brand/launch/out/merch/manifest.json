@@ -1,0 +1,128 @@
+[
+  {
+    "name": "tee-back-ink-on-amber",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 300,
+    "h_mm": 380
+  },
+  {
+    "name": "tee-back-amber-on-ink",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 300,
+    "h_mm": 380
+  },
+  {
+    "name": "tee-chest-symbol",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 90,
+    "h_mm": 90
+  },
+  {
+    "name": "tee-born-on-the-danfo",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 280,
+    "h_mm": 230
+  },
+  {
+    "name": "bib-back",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 360,
+    "h_mm": 420
+  },
+  {
+    "name": "bib-front",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 150,
+    "h_mm": 40
+  },
+  {
+    "name": "cap-front-embroidery",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 55,
+    "h_mm": 55
+  },
+  {
+    "name": "cap-side-embroidery",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 46,
+    "h_mm": 14
+  },
+  {
+    "name": "tote",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 300,
+    "h_mm": 340
+  },
+  {
+    "name": "fan-front",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 220,
+    "h_mm": 220
+  },
+  {
+    "name": "fan-back",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 220,
+    "h_mm": 220
+  },
+  {
+    "name": "pouch-front",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 180,
+    "h_mm": 70
+  },
+  {
+    "name": "wristband",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 202,
+    "h_mm": 12
+  },
+  {
+    "name": "lanyard-repeat",
+    "kind": "art",
+    "bleed_mm": 0,
+    "w_mm": 300,
+    "h_mm": 20
+  },
+  {
+    "name": "mock-tees",
+    "kind": "mock",
+    "bleed_mm": 0,
+    "w_mm": 423.33,
+    "h_mm": 264.58
+  },
+  {
+    "name": "mock-tee-front",
+    "kind": "mock",
+    "bleed_mm": 0,
+    "w_mm": 211.67,
+    "h_mm": 211.67
+  },
+  {
+    "name": "mock-street-team",
+    "kind": "mock",
+    "bleed_mm": 0,
+    "w_mm": 423.33,
+    "h_mm": 264.58
+  },
+  {
+    "name": "mock-accessories",
+    "kind": "mock",
+    "bleed_mm": 0,
+    "w_mm": 423.33,
+    "h_mm": 264.58
+  }
+]

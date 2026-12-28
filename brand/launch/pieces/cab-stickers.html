@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paypadi in-cab stickers (samples)</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<script src="../lib/logo.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script src="../lib/kit.js"></script>
+<script src="../lib/cab-sticker.js"></script>
+</head>
+<body>
+<script>
+  // Samples only. These ids belong to nobody: a printed sample pays no one.
+  // Real stickers come from cab-stickers/generator.html with each driver's own user id.
+  const S = window.CabSticker;
+  const danfo = { cab: "CAB-045", userId: "00000000-0000-4000-8000-000000000045", name: "Emeka Okafor", vehicle: "danfo", route: "Yaba • Unilag gate • Akoka • Bariga • Oyingbo • Ojuelegba" };
+  const keke = { cab: "KK-112", userId: "00000000-0000-4000-8000-000000000112", name: "Bisi Adeyemi", vehicle: "keke", route: "Ikeja Along • Allen • Opebi • Toyin • Computer Village" };
+  const cab = { cab: "UNILAG07", userId: "00000000-0000-4000-8000-000000000007", name: "Tolu", vehicle: "cab", route: "Main gate • Faculty of Science • Jaja • Moremi • New Hall" };
+  document.body.insertAdjacentHTML("beforeend",
+    S.seat({ ...danfo, file: "sample-seat-danfo" }) +
+    S.strip({ ...danfo, file: "sample-strip-danfo" }) +
+    S.small({ ...keke, file: "sample-small-keke" }) +
+    S.seat({ ...cab, file: "sample-seat-campus-cab" }) +
+    S.decal({ ...danfo, file: "sample-decal-danfo" }) +
+    // For ads and social posts only: its QR opens the download page, so a viewer who scans the picture gets the app, not a sample driver.
+    S.seat({ ...danfo, file: "promo-seat-danfo", qrText: "https://paypadi-website-main.vercel.app" }));
+  window.K.ready();
+</script>
+</body>
+</html>

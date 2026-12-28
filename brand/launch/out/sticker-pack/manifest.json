@@ -1,0 +1,114 @@
+[
+  {
+    "name": "01-mark",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 60.8,
+    "h_mm": 60.8
+  },
+  {
+    "name": "02-no-change",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 96.8,
+    "h_mm": 56.8
+  },
+  {
+    "name": "03-alert",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 100.8,
+    "h_mm": 34.8
+  },
+  {
+    "name": "04-owa",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 68.8,
+    "h_mm": 68.8
+  },
+  {
+    "name": "05-danfo",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 100.8,
+    "h_mm": 51.8
+  },
+  {
+    "name": "06-flat-5",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 62.8,
+    "h_mm": 62.8
+  },
+  {
+    "name": "07-any-stop",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 104.8,
+    "h_mm": 26.8
+  },
+  {
+    "name": "08-conductor",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 80.8,
+    "h_mm": 52.8
+  },
+  {
+    "name": "09-scan-am",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 62.8,
+    "h_mm": 80.8
+  },
+  {
+    "name": "10-every-fare",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 66.8,
+    "h_mm": 66.8
+  },
+  {
+    "name": "11-keke",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 62.8,
+    "h_mm": 76.8
+  },
+  {
+    "name": "12-gate-to-class",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 102.8,
+    "h_mm": 46.8
+  },
+  {
+    "name": "13-no-story",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 108.8,
+    "h_mm": 30.8
+  },
+  {
+    "name": "14-born-on-the-danfo",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 88.8,
+    "h_mm": 58.8
+  },
+  {
+    "name": "sheet-a4",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 216,
+    "h_mm": 303
+  },
+  {
+    "name": "sheet-a4-cutmask",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 216,
+    "h_mm": 303
+  }
+]

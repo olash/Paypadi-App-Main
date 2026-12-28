@@ -1,0 +1,143 @@
+# Paypadi launch kit
+
+Everything printed, worn, stuck or posted for the launch. All of it comes from code in this folder, so a copy change or a new cab number is one edit and a re-render, not a redraw.
+
+| Folder | What it holds |
+|---|---|
+| `out/cab-stickers/` | In-cab QR stickers (samples). Real ones come from the generator. |
+| `cab-stickers/generator.html` | Makes print-ready stickers for every driver from a CSV. |
+| `out/sticker-pack/` | 14 die-cut stickers, an A4 kiss-cut sheet, and cut lines. |
+| `out/whatsapp/` | The same 14 stickers as a WhatsApp pack. |
+| `out/merch/` | Print artwork for the tees, bib, caps, tote, fan, pouch, wristband and lanyard, plus mockups. |
+| `out/collateral/` | Flyers, the how-to card, posters, the roll-up banner, social posts, stories, headers, the Play feature graphic and the street-team badge. |
+| `email/signature.html` | The email signature. |
+
+## Art direction
+
+The danfo is the brief. Lagos buses carry hand-painted slogans, a black stripe on yellow, and route names shouted from the door. The kit borrows that and adds nothing glossy:
+
+- **Amber and ink only.** Cream or white sits behind the copy, and the QR is always ink on white. No gradients, glows or stock 3D.
+- **Sign-writer headlines.** Each line is set to fill the same width, the way a painter letters a bus. The route band (stops split by the two-bar stripe) closes most pieces.
+- **Pidgin where people actually say it, English where money is explained.** "Owa o!" and "Alert don land" are for fun. Fees, steps and safety are always plain English.
+- **Every piece that explains paying also teaches the habit:** check the driver's name in the app before you confirm.
+
+### Type
+
+| Face | Use | Never |
+|---|---|---|
+| **Danfo** (Afrotype, SIL OFL), `fonts/Danfo-ELSH.ttf` | Slogans on stickers, merch, posters and social. Its `ELSH` axis: 0 regular, 50 comb, 100 claw (claw is for "OWA O!" only). | In the app, for body text, for amounts, or for anything under about 8 mm tall in print. |
+| **Archivo Expanded ExtraBold** | Sub-headlines, cab numbers, amounts. | Long text. |
+| **Archivo** | Everything else. | — |
+
+Danfo is a launch face. The product UI keeps Archivo alone, as the brand guidelines say.
+
+### Voice and lines
+
+Direct, warm, a helpful friend at the cab park. No exclamation marks, no "revolutionary", no "seamless".
+
+| Line | Where |
+|---|---|
+| No change? No wahala. | The lead line: flyers, posters, roll-up, tees, fan, X header |
+| Pay your ride in one tap. | The plain-English promise under every lead line |
+| Every fare lands in full. | Drivers |
+| Alert don land. | Drivers, pouch, sticker |
+| Scan am. Pay am. Waka. | How-to card, social, sticker |
+| Gate to class. One tap. | Campus |
+| Owa o! Fare don pay. | Sticker |
+| Conductor, I don pay. | Sticker |
+| Exact fare. No story. | Sticker |
+| Born on the danfo. | Tee, sticker |
+| We don land. | Launch-day post |
+
+Before printing in volume, field-test the Pidgin lines with 10 drivers and 10 riders at two parks. Drop any line they read as mocking.
+
+## In-cab QR stickers
+
+Four formats share one layout: the lockup, "₦5 flat fee", **Scan to pay**, the steps (Open Paypadi → Pay → Scan), the route band, the QR, the cab number (40 pt or larger, per the guidelines), the driver's first name, and the check line "Before you pay, check the app shows Emeka · CAB-045". That last line is the defence against someone sticking their own code over a driver's: the app shows the name and cab number after every scan.
+
+| Format | Size | Where |
+|---|---|---|
+| `seat` | A6, 105 × 148 mm | Back of each seat row, at eye level |
+| `strip` | 210 × 74 mm | Above the door or behind the driver |
+| `small` | A7, 74 × 105 mm | Keke dashboard, cab glovebox |
+| `decal` | Ø 90 mm round | Inside the window, facing out. No QR: it tells people outside the cab takes Paypadi. |
+
+### Making stickers for real drivers
+
+1. Run `cab-stickers/export-drivers.sql` in the Supabase SQL editor. It exports approved drivers as `cab_number, user_id, name, vehicle, route, copies`.
+2. Save it as a CSV **on your own computer only**. Never commit it, post it in a chat or put it on a shared drive. `cab-stickers/.gitignore` blocks CSVs here. Delete the file after the print run.
+3. Open `cab-stickers/generator.html` in Chrome. Choose or paste the CSV, check the table (bad rows are listed with the reason), pick a format, and press **Print / Save PDF**. Run it once per format.
+4. Each page is one sticker with 3 mm bleed and crop marks. Send the PDF to the printer as-is.
+
+Nothing leaves the browser: the generator runs offline.
+
+`route` is optional; separate stops with `|`. `copies` is optional too. By default a danfo gets 3 seat stickers, 1 strip and 2 decals; a cab gets 2 seat stickers; a keke gets 2 small ones.
+
+`promo-seat-danfo` is a copy for ads and posts. Its QR opens the download page, so anyone who scans the picture gets the app, not a sample driver. Never print the `sample-` files for a bus: their QRs point at fake drivers.
+
+## Sticker pack
+
+- **Die-cut singles:** `out/sticker-pack/<id>.pdf`, with the cut line in `cut/<id>-cut.svg` (spot colour `CutContour`, magenta, hairline). Most sticker printers ask for exactly this.
+- **Kiss-cut sheet:** `sheet-a4.pdf` with `cut/sheet-a4-cut.svg`.
+- **WhatsApp:** `out/whatsapp/` has 14 WebP files (512 px, all under 100 KB) and `tray.png` (96 px). WhatsApp only takes packs that come through an app. The quickest route is a sticker-maker app from the Play Store or App Store: import the WebP files in order and use `tray.png` as the icon. A pack built into the Paypadi app itself is a later option.
+
+## Merch
+
+| Item | Spec |
+|---|---|
+| Tee 01, back | "No change? No wahala." One-colour screen print, 300 × 380 mm. Ink on amber, or amber on black. The "No wahala" knockout is true negative space, so no white ink. |
+| Tee 01, chest | The symbol, 90 mm, left chest |
+| Tee 02 | "Born on the danfo." Full-colour DTF, 280 × 230 mm, on cream |
+| Street-team bib | Amber mesh, reflective bands. Back: "Ask me about Paypadi" plus the download QR. Ink and white. |
+| Caps | Embroidered symbol on the front, "OWA O!" on the side |
+| Tote | Natural canvas, one colour: every stop, one tap |
+| Hand fan | 220 mm card on a wooden handle. Front: the lead line. Back: steps plus the QR. |
+| Pouch, wristband, lanyard, keyring, pin | See `out/merch/mock-accessories.png` |
+
+## Collateral
+
+| Piece | Size | Notes |
+|---|---|---|
+| Commuter flyer | A5, two-sided | Front: the lead line. Back: three steps, the check-the-name box, the QR. |
+| Driver flyer | A5, two-sided | Front: "Every fare lands in full." Back: how to join and what you get. |
+| Campus flyer | A5, two-sided | "Gate to class. One tap." |
+| How-to card | A6, two-sided | For drivers to hand to riders |
+| Posters | A2 park, A3 drivers, A3 campus | The flyer fronts, with the QR |
+| Roll-up | 850 × 2000 mm | Keep the bottom 150 mm clear: it sits in the stand. |
+| Instagram posts | 1080 × 1350 | Launch, how it works, drivers |
+| Stories | 1080 × 1920 | Also for WhatsApp Status |
+| X / LinkedIn header | 1500 × 500 | |
+| Play feature graphic | 1024 × 500 | For the store listing |
+| Street-team badge | CR80, 54 × 86 mm | Front: photo and name. Back: "Never share your PIN." |
+| Email signature | `email/signature.html` | Upload `email-logo-280x52.png` to the website first; the steps are in the file. |
+
+## Print specs
+
+- **Bleed:** 3 mm on every print PDF (5 mm on the roll-up). Trim and crop marks are in the generator output.
+- **Colour:** the PDFs are RGB. Ask for a proof and match amber to **CMYK 0 40 100 5**. If they print spot colour, ask for the nearest Pantone and check it against a printed swatch. Ink is near-black, so print it as rich black (60 40 40 100) on large areas.
+- **Stickers in the bus:** outdoor-grade vinyl with a **matte** laminate. Gloss glare stops phones scanning. The window decal is clear vinyl with face adhesive, stuck on the inside of the glass.
+- **QR size:** a phone reads a code from about 10 times its width. The seat sticker's 64 mm code works from about 60 cm, which is seat-row distance. Don't print it smaller.
+- **Test before the run:** print one seat sticker, laminate it, and scan it from 50 cm in a moving bus with an older Android and an iPhone.
+
+## Things to check before launch
+
+1. **The sticker law.** I couldn't verify a report that Lagos restricts slogans and stickers on commercial vehicles. So the kit keeps everything inside the bus, and the decal sits on the inside of the glass. Ask LASG/LAMATA and the park unions (NURTW/RTEAN) before putting anything on the outside. The kit uses no state or LAMATA marks.
+2. **A web link in the QR.** Today the code holds `paypadi://pay?u=…`. A phone camera can't open that if the app isn't installed. An `https://` link that opens the app when it's there, and the store page when it isn't, would turn every sticker into a download point. That needs Universal Links / App Links on the website and a matching change in `app/lib/qr.ts`.
+3. **The download address.** QRs on merch and collateral point to `https://paypadi-website-main.vercel.app`. If the domain changes, update `SITE` in `pieces/merch.html` and `pieces/collateral.html`, and the URL in `email/signature.html`, then re-render.
+4. **Promises in the copy.** "₦5 flat", "drivers get every naira", "the 11pm payout" and "₦6 SMS alerts" come from the brand guidelines. If pricing changes, search this folder and re-render.
+
+## Rebuilding
+
+```bash
+node brand/launch/tools/render.mjs              # every piece
+node brand/launch/tools/render.mjs collateral   # one piece
+python3 -I brand/launch/tools/post.py           # cut lines and the WhatsApp pack (after the sticker pack)
+```
+
+The renderer uses the Playwright and Chromium already on the machine. `post.py` needs `opencv-python-headless` and Pillow. Every artboard is a `<section data-name>` in `pieces/*.html`. Open a piece in a browser to see it, or add `?only=<name>` to see one artboard alone.
+
+## Licences
+
+- Danfo, by Afrotype (Seyi Olusanya and others): SIL Open Font License 1.1. See `fonts/OFL-Danfo.txt`.
+- Archivo, by Omnibus-Type: SIL Open Font License 1.1. See `fonts/OFL-Archivo.txt`.
+- `lib/qrcode.js`, the QR encoder by Kazuhiko Arase: MIT. The licence is in the file header.

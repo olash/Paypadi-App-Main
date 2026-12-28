@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paypadi in-cab sticker generator</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<script src="../lib/logo.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script src="../lib/kit.js"></script>
+<script src="../lib/cab-sticker.js"></script>
+<style>
+  body { display: grid; grid-template-columns: 380px 1fr; gap: 0; padding: 0; min-height: 100vh; background: var(--ground); }
+  aside { background: var(--ink); color: var(--cream); padding: 28px 26px 40px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+  aside h1 { font-family: "Archivo Expanded"; font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; margin: 18px 0 6px; }
+  aside p, aside li { font-size: 13.5px; line-height: 1.5; color: #CFC7BE; }
+  aside .logo-row { height: 22px; }
+  .step { margin-top: 26px; }
+  .step > b { display: flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .step > b i { font-style: normal; width: 20px; height: 20px; border-radius: 10px; background: var(--amber); color: var(--ink); display: grid; place-items: center; font-size: 11px; }
+  textarea { width: 100%; height: 120px; border-radius: 10px; border: 1px solid #3A332D; background: #221E1A; color: var(--cream); font: 12px/1.45 ui-monospace, Menlo, monospace; padding: 10px; resize: vertical; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 11px 18px; font: 600 14px Archivo; cursor: pointer; }
+  .btn.primary { background: var(--amber); color: var(--ink); }
+  .btn.ghost { background: transparent; color: var(--cream); border: 1px solid #4A423A; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .formats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .formats label { border: 1px solid #3A332D; border-radius: 12px; padding: 10px 12px; cursor: pointer; font-size: 13px; line-height: 1.35; }
+  .formats label:has(input:checked) { border-color: var(--amber); background: #2A2117; }
+  .formats input { accent-color: var(--amber); margin-right: 6px; }
+  .formats small { display: block; color: #A69C91; font-size: 11.5px; margin-top: 2px; }
+  select, input[type=number] { background: #221E1A; color: var(--cream); border: 1px solid #3A332D; border-radius: 8px; padding: 8px; font: 13px Archivo; }
+  .note { font-size: 12px; color: #A69C91; margin-top: 10px; }
+  main { padding: 28px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--white); border-radius: 14px; overflow: hidden; margin-bottom: 26px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--sand); vertical-align: top; }
+  th { background: var(--sand); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  td.bad { color: #B5332C; }
+  td.ok { color: #08785E; font-weight: 600; }
+  .summary { font-family: "Archivo Expanded"; font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+  #pages { display: flex; flex-wrap: wrap; gap: 18px; }
+  .sheet { position: relative; background: var(--white); box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 8px 24px rgba(26,23,20,.12); zoom: .62; flex: none; }
+  .sheet .slot { position: absolute; }
+  .sheet .marks { position: absolute; inset: 0; pointer-events: none; }
+  .sheet .slug { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; font: 500 2.2mm/1.3 Archivo; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { color: #6E655C; font-size: 15px; padding: 60px 0; text-align: center; }
+  @media print {
+    body { display: block; background: none; }
+    aside, table, .summary, .empty { display: none !important; }
+    main { padding: 0; }
+    #pages { display: block; }
+    .sheet { zoom: 1; box-shadow: none; break-after: page; }
+  }
+</style>
+<style id="pagesize"></style>
+</head>
+<body>
+<aside>
+  <div class="logo-row" id="logo"></div>
+  <h1>In-cab sticker generator</h1>
+  <p>Turns a list of drivers into print-ready stickers. Each QR code pays that driver in the app, so every row needs the driver&rsquo;s own Paypadi user id. Everything stays on this computer: nothing is uploaded.</p>
+
+  <div class="step"><b><i>1</i> Drivers</b>
+    <p>Paste CSV or choose a file. Columns: <code>cab_number, user_id, name, vehicle, route, copies</code>. Only the first name is printed. Separate route stops with <code>|</code>.</p>
+    <textarea id="csv" spellcheck="false" placeholder="cab_number,user_id,name,vehicle,route,copies"></textarea>
+    <div class="row">
+      <label class="btn ghost" for="file">Choose CSV&hellip;</label><input id="file" type="file" accept=".csv,text/csv" hidden>
+      <button class="btn ghost" id="sample">Load sample</button>
+    </div>
+  </div>
+
+  <div class="step"><b><i>2</i> Format</b>
+    <div class="formats" id="formats">
+      <label><input type="radio" name="fmt" value="seat" checked>Seat back<small>A6, 105 &times; 148 mm. Back of each row, cab headrests.</small></label>
+      <label><input type="radio" name="fmt" value="strip">Partition strip<small>210 &times; 74 mm. Behind the driver, seen by every row.</small></label>
+      <label><input type="radio" name="fmt" value="small">Small<small>A7, 74 &times; 105 mm. Keke backrest, tight spots.</small></label>
+      <label><input type="radio" name="fmt" value="decal">Window decal<small>&Oslash; 90 mm. Clear vinyl, reads from outside.</small></label>
+    </div>
+    <div class="row" style="align-items:center">
+      <span style="font-size:13px">Copies per driver</span>
+      <select id="copies"><option value="auto">By vehicle</option><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select>
+    </div>
+    <p class="note">By vehicle: a danfo gets 3 seat stickers (one behind each row), 1 strip and 2 decals; a cab gets 2 seat stickers; a keke gets 2 small ones. A <code>copies</code> column overrides this.</p>
+  </div>
+
+  <div class="step"><b><i>3</i> Print</b>
+    <div class="row"><button class="btn primary" id="print" disabled>Save PDF for the printer</button></div>
+    <p class="note">In the print dialog choose <b>Save as PDF</b>, scale <b>100%</b>, margins <b>None</b>. Each page is one sticker with 3 mm bleed and crop marks. Run one format at a time.</p>
+    <p class="note">Before a full run: print one, scan it from 50 cm with two different phones, and check the app shows the right driver.</p>
+  </div>
+</aside>
+<main>
+  <div class="summary" id="summary"></div>
+  <table id="table" hidden><thead><tr><th>#</th><th>Cab</th><th>Driver</th><th>Vehicle</th><th>Copies</th><th>Check</th></tr></thead><tbody></tbody></table>
+  <div id="pages"><div class="empty">Paste drivers or load the sample to see stickers here.</div></div>
+</main>
+
+<script>
+  const S = window.CabSticker, K = window.K;
+  document.getElementById("logo").innerHTML = K.lockup(K.C.cream);
+  const MARGIN = 10; // mm of paper around the bleed, for crop marks and the slug line
+
+  const SAMPLE = `cab_number,user_id,name,vehicle,route,copies
+CAB-045,00000000-0000-4000-8000-000000000045,Emeka Okafor,Toyota Hiace,Yaba | Unilag gate | Akoka | Bariga | Ojuelegba,
+KK-112,00000000-0000-4000-8000-000000000112,Bisi Adeyemi,Keke,Ikeja Along | Allen | Opebi | Toyin,
+UNILAG07,00000000-0000-4000-8000-000000000007,Tolu,Corolla,Main gate | Faculty of Science | Jaja | Moremi,
+X1,not-a-real-id,Sample error,danfo,,`;
+
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter((r) => r.some((c) => c.trim()));
+  }
+  const ALIASES = { cab: ["cab_number", "cab", "cab number", "cabnumber"], userId: ["user_id", "userid", "driver_id", "id", "user id"],
+    name: ["name", "full_name", "driver", "driver_name"], vehicle: ["vehicle", "vehicle_type", "type"], route: ["route", "stops"], copies: ["copies", "qty", "quantity"] };
+  function toDrivers(text) {
+    const rows = parseCSV(text.trim());
+    if (!rows.length) return [];
+    const head = rows[0].map((h) => h.trim().toLowerCase());
+    const col = {};
+    for (const [k, names] of Object.entries(ALIASES)) col[k] = head.findIndex((h) => names.includes(h));
+    return rows.slice(1).map((r) => {
+      const get = (k) => (col[k] >= 0 ? (r[col[k]] || "").trim() : "");
+      return { cab: get("cab"), userId: get("userId"), name: get("name"), vehicle: get("vehicle"), route: get("route").replace(/\s*\|\s*/g, " • "), copies: get("copies") };
+    });
+  }
+
+  const AUTO = { seat: { danfo: 3, korope: 2, shuttle: 4, cab: 2, keke: 1, ride: 2 }, strip: { danfo: 1, korope: 1, shuttle: 1, cab: 1, keke: 1, ride: 1 },
+    small: { keke: 2, danfo: 1, korope: 1, shuttle: 1, cab: 1, ride: 1 }, decal: { danfo: 2, korope: 2, shuttle: 2, cab: 1, keke: 1, ride: 1 } };
+  const fmt = () => document.querySelector('input[name=fmt]:checked').value;
+  function copiesFor(d) {
+    if (/^\d+$/.test(d.copies)) return Math.min(20, parseInt(d.copies, 10));
+    const sel = document.getElementById("copies").value;
+    if (sel !== "auto") return parseInt(sel, 10);
+    return AUTO[fmt()][S.kind(d.vehicle)] ?? 1;
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function cropMarks(w, h, inset) {
+    // w,h page size; inset = distance from page edge to trim (mm). Marks stop 4 mm short of the trim.
+    const gap = 4, len = inset - gap - 1.5, t = 0.1;
+    const xs = [inset, w - inset], ys = [inset, h - inset];
+    let d = "";
+    for (const x of xs) { d += `M${x} 1.5v${len}M${x} ${h - 1.5}v-${len}`; }
+    for (const y of ys) { d += `M1.5 ${y}h${len}M${w - 1.5} ${y}h-${len}`; }
+    return `<svg class="marks" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm"><path d="${d}" stroke="#000" stroke-width="${t}" fill="none"/></svg>`;
+  }
+
+  function render() {
+    const drivers = toDrivers(document.getElementById("csv").value);
+    const tbody = document.querySelector("#table tbody");
+    const pages = document.getElementById("pages");
+    const f = fmt(), [tw, th] = S.formats[f], b = S.BLEED;
+    const pw = tw + 2 * (b + MARGIN), ph = th + 2 * (b + MARGIN);
+    document.getElementById("pagesize").textContent = `@page { size: ${pw}mm ${ph}mm; margin: 0 } .sheet { width: ${pw}mm; height: ${ph}mm }`;
+    tbody.innerHTML = ""; pages.innerHTML = "";
+    let ok = 0, total = 0;
+    drivers.forEach((d, i) => {
+      const errs = S.validate(d);
+      const n = errs.length ? 0 : copiesFor(d);
+      tbody.insertAdjacentHTML("beforeend", `<tr><td>${i + 1}</td><td>${esc(d.cab || "—")}</td><td>${esc(d.name || "—")}</td><td>${esc(S.kind(d.vehicle))}</td><td>${n || "—"}</td>
+        <td class="${errs.length ? "bad" : "ok"}">${errs.length ? esc(errs.join("; ")) : "Ready"}</td></tr>`);
+      if (errs.length) return;
+      ok++;
+      for (let c = 1; c <= n; c++) {
+        total++;
+        const art = S[f]({ ...d, file: `${f}-${d.cab}-${c}` });
+        const shape = f === "decal" ? "die-cut circle 90 mm" : `${tw} x ${th} mm trim`;
+        pages.insertAdjacentHTML("beforeend", `<div class="sheet">${cropMarks(pw, ph, MARGIN + b)}
+          <div class="slot" style="left:${MARGIN}mm;top:${MARGIN}mm">${art}</div>
+          <div class="slug">${esc(String(d.cab).toUpperCase())} \u00B7 ${esc((d.name || "").split(/\s+/)[0] || "no name")} \u00B7 ${shape} + 3 mm bleed \u00B7 ${c}/${n} \u00B7 ${f === "decal" ? "clear face-adhesive vinyl" : "matte laminate"}</div></div>`);
+      }
+    });
+    document.getElementById("table").hidden = !drivers.length;
+    document.getElementById("summary").textContent = drivers.length ? `${total} sticker${total === 1 ? "" : "s"} for ${ok} driver${ok === 1 ? "" : "s"}${drivers.length - ok ? ` \u00B7 ${drivers.length - ok} ${drivers.length - ok === 1 ? "row needs" : "rows need"} fixing` : ""}` : "";
+    if (!total) pages.innerHTML = `<div class="empty">${drivers.length ? "No row is ready yet. Fix the rows marked in red." : "Paste drivers or load the sample to see stickers here."}</div>`;
+    document.getElementById("print").disabled = !total;
+    document.fonts.ready.then(() => document.querySelectorAll("#pages [data-fit]").forEach((el) => K.fit(el)));
+    window.__ready = true;
+  }
+
+  document.getElementById("csv").addEventListener("input", render);
+  document.getElementById("copies").addEventListener("change", render);
+  document.getElementById("formats").addEventListener("change", render);
+  document.getElementById("sample").addEventListener("click", () => { document.getElementById("csv").value = SAMPLE; render(); });
+  document.getElementById("file").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) { document.getElementById("csv").value = await f.text(); render(); } });
+  document.getElementById("print").addEventListener("click", () => window.print());
+  const pre = new URLSearchParams(location.search);
+  if (pre.has("sample")) { document.getElementById("csv").value = SAMPLE; if (pre.get("fmt")) document.querySelector(`input[value=${pre.get("fmt")}]`).checked = true; }
+  render();
+</script>
+</body>
+</html>

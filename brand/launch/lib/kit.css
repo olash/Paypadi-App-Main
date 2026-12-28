@@ -1,0 +1,55 @@
+/* Paypadi launch kit: shared tokens, fonts and artboard rules.
+   Every piece in pieces/ links this file. Sizes are real print sizes (mm)
+   or real screen sizes (px), so what you see is what gets printed. */
+
+@font-face { font-family: "Archivo"; src: url("../fonts/Archivo-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Archivo"; src: url("../fonts/Archivo-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Archivo"; src: url("../fonts/Archivo-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Archivo"; src: url("../fonts/Archivo-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Archivo Expanded"; src: url("../fonts/ArchivoExpanded-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "Danfo"; src: url("../fonts/Danfo-ELSH.ttf"); }
+
+:root {
+  /* Core */
+  --amber: #F39200;   /* CMYK 0 40 100 5, Pantone match: proof against PMS 144 C */
+  --ink: #1A1714;     /* CMYK 0 12 23 90 rich black on press */
+  --cream: #F5F3F1;
+  --espresso: #150E07;
+  --white: #FFFFFF;
+  /* Supporting */
+  --amber-strong: #FFA41F;
+  --ground: #F4F1EC;
+  --sand: #E8E2D8;
+  --success: #08785E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Archivo", system-ui, sans-serif;
+  color: var(--ink);
+  background: #CFC9C0;
+  padding: 24px;
+  display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;
+  -webkit-font-smoothing: antialiased;
+}
+body.only { padding: 0; gap: 0; background: none; display: block; }
+
+/* One artboard. data-bleed (mm) is included in its size. */
+.art { position: relative; overflow: hidden; flex: none; }
+.art.sticker { overflow: visible; }
+
+/* Type voices */
+.danfo { font-family: "Danfo"; font-variation-settings: "ELSH" 0; text-transform: uppercase; line-height: .86; letter-spacing: .005em; }
+.danfo.comb { font-variation-settings: "ELSH" 50; }
+.danfo.claw { font-variation-settings: "ELSH" 100; }
+.x { font-family: "Archivo Expanded"; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+
+/* The stripe: the danfo's black band */
+.band { position: absolute; left: 0; right: 0; background: var(--ink); color: var(--amber); display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.stops { font-family: "Archivo"; font-weight: 700; display: inline-flex; align-items: center; gap: .55em; white-space: nowrap; }
+.stops svg { height: .62em; width: auto; flex: none; }
+
+/* Logo helpers keep their aspect ratio */
+svg.logo { display: block; height: 100%; width: auto; }

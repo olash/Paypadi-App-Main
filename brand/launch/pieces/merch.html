@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paypadi merch</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<script src="../lib/logo.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script src="../lib/kit.js"></script>
+<script src="../lib/stickers.js"></script>
+<script src="../lib/merch.js"></script>
+</head>
+<body>
+<script>
+  const M = window.Merch, C = window.K.C, S = window.Stickers;
+  const SITE = "https://paypadi-website-main.vercel.app"; // the app download page; update if the domain changes
+  const add = (h) => document.body.insertAdjacentHTML("beforeend", h);
+  const art = (name, w, h, inner) => add(`<section class="art" data-kind="art" data-name="${name}" style="width:${w}mm;height:${h}mm">${inner}</section>`);
+
+  // ---------- Print artwork (transparent, real size) ----------
+  art("tee-back-ink-on-amber", 300, 380, M.teeBack(C.ink));
+  art("tee-back-amber-on-ink", 300, 380, M.teeBack(C.amber));
+  art("tee-chest-symbol", 90, 90, M.teeChest(C.ink));
+  art("tee-born-on-the-danfo", 280, 230, M.bornFront());
+  art("bib-back", 360, 420, M.vestBack(SITE));
+  art("bib-front", 150, 40, M.vestFront());
+  art("cap-front-embroidery", 55, 55, M.capFront());
+  art("cap-side-embroidery", 46, 14, M.capSide());
+  art("tote", 300, 340, M.tote());
+  art("fan-front", 220, 220, M.fanFront());
+  art("fan-back", 220, 220, M.fanBack(SITE));
+  art("pouch-front", 180, 70, M.pouch());
+  art("wristband", 202, 12, M.wristband());
+  art("lanyard-repeat", 300, 20, M.lanyard());
+
+  // ---------- Flat mockups ----------
+  const nest = (svgStr, x, y, w, h) => svgStr.replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" `).replace(/ width="[\d.]+mm" height="[\d.]+mm"/, "");
+  const shade = (id) => `<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>`;
+  const drop = `<filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1714" flood-opacity=".18"/></filter>`;
+  const label = (x, y, title, lines) => `<text x="${x}" y="${y}" font-family="Archivo" font-weight="700" font-size="17" fill="${C.ink}">${title}</text>` +
+    lines.map((l, i) => `<text x="${x}" y="${y + 24 + i * 20}" font-family="Archivo" font-weight="500" font-size="14" fill="#5E554D">${l}</text>`).join("");
+
+  // T-shirt, local units ~ 0.94 per mm. back=true lifts the neckline.
+  function tee(x, y, s, color, back, printSvg) {
+    const neck = back ? "M438,58 Q500,72 562,58" : "M438,58 Q460,96 500,99 Q540,96 562,58";
+    const body = `${neck} L735,108 Q762,118 782,140 L905,262 L820,350 L745,292 L752,800 Q500,814 248,800 L255,292 L180,350 L95,262 L218,140 Q238,118 265,108 Z`;
+    const id = `tee${Math.random().toString(36).slice(2, 7)}`;
+    return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#drop)">
+      <defs>${shade(id)}<clipPath id="${id}c"><path d="${body}"/></clipPath></defs>
+      <path d="${body}" fill="${color}"/>
+      <g clip-path="url(#${id}c)">
+        ${printSvg || ""}
+        <rect x="0" y="0" width="1000" height="1100" fill="url(#${id})"/>
+        <path d="M255,292 Q300,300 330,330 M745,292 Q700,300 670,330" stroke="#000" stroke-opacity=".08" stroke-width="5" fill="none"/>
+      </g>
+      <path d="${neck}" stroke="#000" stroke-opacity=".22" stroke-width="12" fill="none"/>
+      <path d="M180,350 L95,262 M820,350 L905,262" stroke="#000" stroke-opacity=".12" stroke-width="3" stroke-dasharray="7 6" fill="none" transform="translate(0 -10)"/>
+      <path d="M252,784 Q500,798 748,784" stroke="#000" stroke-opacity=".12" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+    </g>`;
+  }
+  function bib(x, y, s, printSvg) {
+    const body = "M290,70 Q500,150 710,70 L770,92 L780,1000 Q500,1012 220,1000 L230,92 Z";
+    const id = "bib";
+    return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#drop)">
+      <defs>${shade(id)}<clipPath id="${id}c"><path d="${body}"/></clipPath>
+      <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#000" fill-opacity=".07"/></pattern>
+      <pattern id="refl" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#C9C6C0"/><rect width="7" height="14" fill="#DAD7D1"/></pattern></defs>
+      <path d="${body}" fill="${C.amber}"/>
+      <g clip-path="url(#${id}c)">
+        <rect width="1000" height="1100" fill="url(#mesh)"/>
+        ${printSvg}
+        <rect x="200" y="700" width="600" height="30" fill="url(#refl)"/><rect x="200" y="760" width="600" height="30" fill="url(#refl)"/>
+        <rect x="0" y="0" width="1000" height="1100" fill="url(#${id})"/>
+      </g>
+      <path d="${body}" fill="none" stroke="${C.ink}" stroke-width="10"/>
+    </g>`;
+  }
+  function cap(x, y, s, color, frontSvg) {
+    return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#drop)">
+      <path d="M210,520 C200,250 800,250 790,520 Z" fill="${color}"/>
+      <path d="M500,275 C470,340 455,430 452,520 M500,275 C530,340 545,430 548,520 M500,275 C400,300 300,380 250,520 M500,275 C600,300 700,380 750,520" stroke="#000" stroke-opacity=".16" stroke-width="4" fill="none"/>
+      <circle cx="500" cy="276" r="13" fill="${color}" stroke="#000" stroke-opacity=".2" stroke-width="3"/>
+      ${frontSvg}
+      <path d="M160,516 Q500,468 840,516 Q875,560 828,588 Q500,650 172,588 Q125,560 160,516 Z" fill="${color}"/>
+      <path d="M160,516 Q500,468 840,516 Q875,560 828,588 Q500,650 172,588 Q125,560 160,516 Z" fill="#000" fill-opacity=".1"/>
+      <path d="M190,560 Q500,615 810,560" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+    </g>`;
+  }
+  const tote = (x, y, s, printSvg) => `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#drop)">
+      <path d="M380,170 C380,20 620,20 620,170" stroke="#D8CBB0" stroke-width="34" fill="none"/>
+      <path d="M380,170 C380,20 620,20 620,170" stroke="#000" stroke-opacity=".08" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+      <rect x="310" y="160" width="380" height="430" fill="#ECE3CF"/>
+      <rect x="310" y="160" width="380" height="430" fill="url(#tex)"/>
+      ${printSvg}
+      <path d="M310,180 H690" stroke="#000" stroke-opacity=".1" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>`;
+  const fan = (x, y, s, faceSvg) => `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#drop)">
+      <rect x="490" y="560" width="22" height="300" rx="8" fill="#B98A5A"/><rect x="490" y="560" width="8" height="300" fill="#000" fill-opacity=".1"/>
+      ${faceSvg}
+    </g>`;
+
+  function mockTees() {
+    const back1 = nest(M.teeBack(C.ink), 358, 196, 283, 358);
+    const back2 = nest(M.teeBack(C.amber), 358, 196, 283, 358);
+    const born = nest(M.bornFront(), 368, 230, 264, 217);
+    const chest = nest(M.teeChest(C.ink), 598, 196, 82, 82);
+    add(`<section class="art" data-kind="mock" data-name="mock-tees" style="width:1600px;height:1000px;background:${C.ground}">
+      <svg viewBox="0 0 1600 1000" width="1600" height="1000"><defs>${drop}</defs>
+        ${tee(-20, 40, 0.56, "#F2961C", true, back1)}
+        ${tee(522, 40, 0.56, "#211C18", true, back2)}
+        ${tee(1064, 40, 0.56, "#EFE9DF", false, born)}
+        ${label(120, 560, "Tee 01, amber", ["Back: No change? No wahala.", "1 colour ink, screen print. 300 x 380 mm.", "Front: the symbol on the left chest, 90 mm."])}
+        ${label(662, 560, "Tee 01, ink", ["Same back in amber on black.", "1 colour, screen print.", "For drivers and the street team."])}
+        ${label(1204, 560, "Tee 02, cream", ["Front: Born on the danfo.", "Full colour DTF transfer, 280 x 230 mm.", "The one people buy, not just wear."])}
+        <g transform="translate(70 880)">${`<g transform="scale(${26 / 142.297})">${window.PAYPADI_LOGO.lockup.paths.map((d) => `<path transform="translate(166.806 12.5)" fill="${C.ink}" d="${d}"/>`).join("")}</g>`}</g>
+        <text x="1530" y="900" text-anchor="end" font-family="Danfo" font-size="30" fill="${C.ink}">MERCH \u2009\u2550\u2009 TEES</text>
+      </svg></section>`);
+    // a front view of tee 01 for the showcase
+    add(`<section class="art" data-kind="mock" data-name="mock-tee-front" style="width:800px;height:800px;background:${C.ground}">
+      <svg viewBox="0 0 800 800" width="800" height="800"><defs>${drop}</defs>${tee(40, 110, 0.72, "#F2961C", false, chest)}</svg></section>`);
+  }
+
+  function mockStreetTeam() {
+    const back = nest(M.vestBack(SITE), 320, 200, 360, 420);
+    const capF = nest(M.capFront(C.ink), 455, 340, 90, 90);
+    add(`<section class="art" data-kind="mock" data-name="mock-street-team" style="width:1600px;height:1000px;background:${C.sand}">
+      <svg viewBox="0 0 1600 1000" width="1600" height="1000"><defs>${drop}</defs>
+        ${bib(40, 40, 0.62, back)}
+        ${cap(700, 40, 0.5, C.amber, capF)}
+        ${cap(1110, 40, 0.5, C.ink, nest(M.capFront(C.amber), 455, 340, 90, 90))}
+        <g transform="translate(790 540)" filter="url(#drop)">
+          <rect x="0" y="0" width="740" height="26" fill="${C.ink}"/>${nest(M.lanyard(), 0, 0, 370, 25)}${nest(M.lanyard(), 370, 0, 370, 25)}
+        </g>
+        ${label(90, 720, "Street-team bib", ["Amber mesh, reflective bands.", "Back: Ask me about Paypadi, the fee, and a QR", "to the download page. 2 colours: ink + white."])}
+        ${label(790, 400, "Caps", ["Embroidered symbol, front. OWA O! on the side.", "Amber cap with ink thread; black cap with amber."])}
+        ${label(790, 610, "Lanyard", ["20 mm, amber on black, both sides. For the agent badge."])}
+        <text x="1530" y="900" text-anchor="end" font-family="Danfo" font-size="30" fill="${C.ink}">MERCH \u2009\u2550\u2009 STREET TEAM</text>
+      </svg></section>`);
+  }
+
+  function mockAccessories() {
+    const toteArt = nest(M.tote(), 350, 220, 300, 340);
+    const fanF = nest(M.fanFront(), 280, 120, 440, 440);
+    const fanB = nest(M.fanBack(SITE), 280, 120, 440, 440);
+    const bus = S.LIST.find((s) => s.id === "05-danfo"), mark = S.LIST.find((s) => s.id === "01-mark");
+    add(`<section class="art" data-kind="mock" data-name="mock-accessories" style="width:1600px;height:1000px;background:${C.ground}">
+      <svg viewBox="0 0 1600 1000" width="1600" height="1000"><defs>${drop}
+        <pattern id="tex" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="none"/><path d="M0,3H6M3,0V6" stroke="#000" stroke-opacity=".035"/></pattern></defs>
+        ${tote(-140, 60, 0.82, toteArt)}
+        ${fan(380, 40, 0.56, fanF)}
+        ${fan(700, 40, 0.56, fanB)}
+        <g transform="translate(1140 110)" filter="url(#drop)">
+          <rect x="0" y="0" width="360" height="150" rx="34" fill="#211C18"/>
+          <path d="M20,22 H340" stroke="#555" stroke-width="5"/><rect x="300" y="14" width="22" height="16" rx="3" fill="#777"/>
+          ${nest(M.pouch(), 36, 46, 288, 112)}
+          <path d="M0,70 H-22 M360,70 H382" stroke="#211C18" stroke-width="26"/>
+        </g>
+        <g transform="translate(1150 340)" filter="url(#drop)">
+          <rect x="0" y="0" width="350" height="34" rx="17" fill="${C.amber}"/>
+          ${nest(M.wristband(), 8, 4, 334, 26)}
+        </g>
+        <g transform="translate(1160 430)" filter="url(#drop)">
+          <circle cx="50" cy="20" r="18" fill="none" stroke="#B9B3AA" stroke-width="6"/><rect x="45" y="36" width="10" height="26" fill="#B9B3AA"/>
+          <g transform="translate(0 56) scale(2.2)">${S.group(bus)}</g>
+        </g>
+        <g transform="translate(1400 470)" filter="url(#drop)">
+          <rect x="-6" y="-6" width="118" height="118" rx="30" fill="#C9A44C"/>
+          <g transform="scale(1.9)">${`<rect width="56" height="56" rx="13.4" fill="${C.amber}"/><g transform="translate(6.16 6.16) scale(.4368)">${window.K.symbolPaths(C.ink)}</g>`}</g>
+        </g>
+        ${label(90, 760, "Tote", ["Natural canvas, 1 colour ink.", "Every stop, one tap."])}
+        ${label(470, 760, "Hand fan", ["220 mm card on a wooden handle.", "Front: the launch line. Back: steps + app QR.", "For parks, campus and launch day."])}
+        ${label(1150, 760, "Small things", ["Driver waist pouch: Alert don land.", "Wristband, debossed. Acrylic danfo keyring.", "Hard-enamel pin, gold edge."])}
+        <text x="1530" y="940" text-anchor="end" font-family="Danfo" font-size="30" fill="${C.ink}">MERCH \u2009\u2550\u2009 EVERYDAY</text>
+      </svg></section>`);
+  }
+
+  mockTees(); mockStreetTeam(); mockAccessories();
+  window.K.ready();
+</script>
+</body>
+</html>

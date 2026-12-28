@@ -1,0 +1,44 @@
+[
+  {
+    "name": "sample-seat-danfo",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 111,
+    "h_mm": 154
+  },
+  {
+    "name": "sample-strip-danfo",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 216,
+    "h_mm": 80
+  },
+  {
+    "name": "sample-small-keke",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 80,
+    "h_mm": 111
+  },
+  {
+    "name": "sample-seat-campus-cab",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 111,
+    "h_mm": 154
+  },
+  {
+    "name": "sample-decal-danfo",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 96,
+    "h_mm": 96
+  },
+  {
+    "name": "promo-seat-danfo",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 111,
+    "h_mm": 154
+  }
+]
