@@ -76,15 +76,15 @@
   function tote(ink = C.ink) {
     const stops = ["CMS", "Obalende", "Yaba", "Unilag gate", "Ojuelegba", "Oshodi", "Ikeja Along", "Berger"];
     const rows = stops.map((s, i) => {
-      const y = 50 + i * 33;
+      const y = 50 + i * 32;
       return `${bullets(0, y - 17, 18, ink)}${D(28, y, 30, ink, 0)}${s.toUpperCase()}</text>`;
     }).join("");
     return svg(300, 340, `
       ${A(0, 12, 11, ink, 700, 'letter-spacing="1.6"')}EVERY STOP \u2009\u2550\u2009 ONE TAP</text>
       <rect x="0" y="20" width="300" height="3" fill="${ink}"/>
       ${rows}
-      <rect x="0" y="${50 + 8 * 33 - 12}" width="300" height="3" fill="${ink}"/>
-      <g transform="translate(0 ${50 + 8 * 33 + 6})">${lockup(24, ink)}</g>`);
+      <rect x="0" y="${50 + 8 * 32 - 12}" width="300" height="3" fill="${ink}"/>
+      <g transform="translate(0 ${50 + 8 * 32 + 4})">${lockup(24, ink)}</g>`);
   }
 
   /** Paper hand fan, 220 mm circle, two sides. Full colour. Back carries the app QR. */

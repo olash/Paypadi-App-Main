@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paypadi sticker pack 02: Road certified</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<script src="../lib/logo.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script src="../lib/kit.js"></script>
+<script src="../lib/stickers.js"></script>
+<script src="../lib/stickers2.js"></script>
+</head>
+<body>
+<script>
+  const { LIST, group, section, size, B, FINISH } = window.Stickers2;
+  const C = window.K.C;
+
+  // 1. Every sticker alone, at print size (die-cut singles).
+  document.body.insertAdjacentHTML("beforeend", LIST.map(section).join(""));
+
+  // 1b. Spot layers for the special finishes: solid black where the foil, glow ink or
+  //     holographic film goes, registered to the single. Send with the PDF.
+  for (const s of LIST) for (const kind of ["foil", "glow", "holo"]) {
+    if (!s[kind]) continue;
+    const [w, h] = size(s);
+    const clip = `clip-${s.id}-${kind}`, rule = s.evenodd ? 'clip-rule="evenodd"' : "";
+    document.body.insertAdjacentHTML("beforeend", `<section class="art sticker" data-kind="sticker" data-name="${s.id}-${kind}" style="width:${w}mm;height:${h}mm">
+      <svg viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm" style="display:block"><g transform="translate(${B} ${B})">
+        <defs><clipPath id="${clip}"><path d="${s.shape}" ${rule}/></clipPath></defs><g clip-path="url(#${clip})">${s[kind]}</g></g></svg></section>`);
+  }
+
+  // 2. A4 kiss-cut sheet: the whole pack, shelf-packed on cream backing paper.
+  //    The scale steps down until every sticker fits. A transparent twin (sheet-a4-cut)
+  //    exists only so tools/post.py can trace the kiss-cut lines.
+  (function sheet() {
+    const W = 210, H = 297, M = 9, top = 33, bottom = H - 16, gap = 4.6;
+    const order = ["01-road-certified", "02-front-seat-chief", "14-amber-means-pay", "08-hold-on", "03-window-seat", "05-day-one", "07-last-bus", "13-verified-rider", "10-scan-ring", "06-5-30-crew", "11-i-dey-road", "09-my-stop", "12-waka", "04-third-mainland"];
+    const base = order.map((id) => LIST.find((s) => s.id === id));
+    function pack(k) {
+      const rows = [[]]; let x = 0, rowH = 0, y = top;
+      for (const s of base) {
+        const w = size(s)[0] * k, h = size(s)[1] * k;
+        if (x && x + w > W - 2 * M) { y += rowH + gap; rows.push([]); x = 0; rowH = 0; }
+        rows[rows.length - 1].push({ s, w, h, x, y }); x += w + gap; rowH = Math.max(rowH, h);
+      }
+      return { rows, end: y + rowH };
+    }
+    let k = 0.8, P = pack(k);
+    while (P.end > bottom && k > 0.4) { k -= 0.01; P = pack(k); }
+    const spare = (bottom - P.end) / (P.rows.length + 1);
+    let art = "";
+    P.rows.forEach((row, ri) => {
+      const used = row.reduce((t, it) => t + it.w, 0) + gap * (row.length - 1);
+      const off = M + (W - 2 * M - used) / 2, rh = Math.max(...row.map((it) => it.h));
+      for (const it of row) art += `<g transform="translate(${(it.x + off).toFixed(2)} ${(it.y + spare * (ri + 1) + (rh - it.h) / 2).toFixed(2)}) scale(${k.toFixed(3)})">${group(it.s)}</g>`;
+    });
+    const lock = (h, fill) => `<g transform="scale(${h / 142.297})">${window.PAYPADI_LOGO.lockup.paths.map((d) => `<path transform="translate(166.806 12.5)" fill="${fill}" d="${d}"/>`).join("")}</g>`;
+    document.body.insertAdjacentHTML("beforeend", `
+      <section class="art" data-kind="print" data-bleed="3" data-name="sheet-a4" style="width:216mm;height:303mm;background:${C.cream}">
+        <svg viewBox="-3 -3 216 303" width="216mm" height="303mm" style="display:block">
+          <rect x="-3" y="-3" width="216" height="303" fill="${C.cream}"/>
+          <g transform="translate(${M} 11)">${lock(7, C.ink)}</g>
+          <text x="${W - M}" y="16.4" text-anchor="end" font-family="Archivo" font-weight="700" font-size="3" letter-spacing=".5" fill="${C.ink}">STICKER PACK 02 \u2009\u2550\u2009 ROAD CERTIFIED</text>
+          <rect x="-3" y="22" width="${W + 6}" height="3.4" fill="${C.ink}"/>
+          ${art}
+          <text x="${M}" y="${H - 8}" font-family="Archivo" font-weight="500" font-size="2.7" fill="${C.ink}">Badges for every Lagos rider. Earn them on the road, wear them everywhere.</text>
+        </svg>
+      </section>
+      <section class="art sticker" data-kind="sticker" data-name="sheet-a4-cutmask" data-png="2480" style="width:216mm;height:303mm">
+        <svg viewBox="-3 -3 216 303" width="216mm" height="303mm" style="display:block">${art}</svg>
+      </section>`);
+  })();
+
+  window.K.ready();
+</script>
+</body>
+</html>

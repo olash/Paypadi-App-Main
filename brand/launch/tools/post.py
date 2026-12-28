@@ -1,4 +1,4 @@
-"""Post-render steps for the sticker pack. Run after tools/render.mjs:
+"""Post-render steps for the sticker packs (01 and 02). Run after tools/render.mjs:
 
     python3 brand/launch/tools/post.py
 
@@ -18,8 +18,11 @@ import numpy as np
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK = ROOT / "out" / "sticker-pack"
-WA = ROOT / "out" / "whatsapp"
+PACKS = [  # (render folder, WhatsApp folder, tray icon sticker)
+    (ROOT / "out" / "sticker-pack", ROOT / "out" / "whatsapp", "01-mark"),
+    (ROOT / "out" / "sticker-pack-2", ROOT / "out" / "whatsapp-2", "01-road-certified"),
+]
+SPOT = ("-foil", "-glow", "-holo")  # finish layers: printed, not cut and not for WhatsApp
 CUT = "#EC008C"
 
 
@@ -55,13 +58,21 @@ def webp(src: pathlib.Path, dst: pathlib.Path) -> int:
 
 
 def main() -> None:
+    for pack, wa, tray in PACKS:
+        if (pack / "manifest.json").exists():
+            run(pack, wa, tray)
+
+
+def run(PACK: pathlib.Path, WA: pathlib.Path, tray_id: str) -> None:
     manifest = json.loads((PACK / "manifest.json").read_text())
     cuts = PACK / "cut"
     cuts.mkdir(exist_ok=True)
     WA.mkdir(parents=True, exist_ok=True)
-    singles = [a for a in manifest if a["kind"] == "sticker"]
+    singles = [a for a in manifest if a["kind"] == "sticker" and not a["name"].endswith(SPOT)]
     for a in singles:
         png = PACK / f"{a['name']}.png"
+        if not png.exists():  # already traced on an earlier run
+            continue
         if a["name"].endswith("-cutmask"):
             # Transparent twin of the kiss-cut sheet: trace it, then drop the mask render.
             (cuts / a["name"].replace("-cutmask", "-cut.svg")).write_text(trace(png, a["w_mm"], a["h_mm"]))
@@ -70,7 +81,7 @@ def main() -> None:
         (cuts / f"{a['name']}-cut.svg").write_text(trace(png, a["w_mm"], a["h_mm"]))
         size = webp(png, WA / f"{a['name']}.webp")
         print(f"{a['name']}: cut line, webp {size // 1024} KB")
-    tray = Image.open(PACK / "01-mark.png").convert("RGBA")
+    tray = Image.open(PACK / f"{tray_id}.png").convert("RGBA")
     tray.thumbnail((96, 96), Image.LANCZOS)
     out = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
     out.paste(tray, ((96 - tray.width) // 2, (96 - tray.height) // 2), tray)

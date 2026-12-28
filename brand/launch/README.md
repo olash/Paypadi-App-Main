@@ -8,7 +8,9 @@ Everything printed, worn, stuck or posted for the launch. All of it comes from c
 | `cab-stickers/generator.html` | Makes print-ready stickers for every driver from a CSV. |
 | `out/sticker-pack/` | 14 die-cut stickers, an A4 kiss-cut sheet, and cut lines. |
 | `out/whatsapp/` | The same 14 stickers as a WhatsApp pack. |
-| `out/merch/` | Print artwork for the tees, bib, caps, tote, fan, pouch, wristband and lanyard, plus mockups. |
+| `out/sticker-pack-2/` | Pack 02, "Road certified": 14 new badge stickers, finish layers, an A4 sheet and cut lines. |
+| `out/whatsapp-2/` | Pack 02 as a WhatsApp pack. |
+| `out/merch/` | Print artwork for the tees, bib, caps, tote, fan, pouch, wristband and lanyard, photo-real mockups (`photo-*.png`) and flat boards (`mock-*.png`). |
 | `out/collateral/` | Flyers, the how-to card, posters, the roll-up banner, social posts, stories, headers, the Play feature graphic and the street-team badge. |
 | `email/signature.html` | The email signature. |
 
@@ -81,7 +83,40 @@ Nothing leaves the browser: the generator runs offline.
 - **Kiss-cut sheet:** `sheet-a4.pdf` with `cut/sheet-a4-cut.svg`.
 - **WhatsApp:** `out/whatsapp/` has 14 WebP files (512 px, all under 100 KB) and `tray.png` (96 px). WhatsApp only takes packs that come through an app. The quickest route is a sticker-maker app from the Play Store or App Store: import the WebP files in order and use `tray.png` as the icon. A pack built into the Paypadi app itself is a later option.
 
+### Pack 02: Road certified
+
+Pack 01 borrows from the street: tickets, boards, the danfo. Pack 02 borrows from things people collect and wear: a rosette, rank stripes, an embroidered patch, a postage stamp, a name tag, a seat map, a dictionary card and a security hologram. No design or format repeats pack 01, and each sticker has its own die-cut shape.
+
+| Sticker | Idea |
+|---|---|
+| 01 Road certified | Rosette with ribbon tails. Gold foil. The pack's tray icon. |
+| 02 Front seat chief | Rank-stripe shield for whoever gives the driver directions |
+| 03 Window seat | Bus seat map with your seat marked: "Mine · already paid" |
+| 04 Third Mainland survivor | Embroidered-patch look, the bridge in traffic |
+| 05 Day one | Perforated postage stamp with a Lagos postmark, for a first ride |
+| 06 5:30 AM crew | Halftone sunrise over the road |
+| 07 Last bus crew | A danfo head-on at night. The stars, moon and lamps glow in the dark. |
+| 08 Hold on. I don pay. | BRT grab handle, die-cut with a finger hole |
+| 09 My stop | Writable name tag: "Hello, driver. Drop me here:" |
+| 10 Point. Scan. Pay. | Lens ring for a phone camera, with a hole for the lens |
+| 11 I dey road. | Speech-bubble status for a laptop lid |
+| 12 Waka, verb | Dictionary card |
+| 13 Verified rider | Holographic seal with the safety line in the micro-text: "Check the name, every time" |
+| 14 Amber means pay | Traffic light with only the brand colour lit |
+
+**Special finishes.** The art stays amber, ink and paper; the finish does the rest. Each `-foil`, `-glow` or `-holo` file is the spot layer for that sticker: solid black where the finish goes, the same size and registration as the single. Send it with the single's PDF and name the finish:
+
+- `01-road-certified-foil`: gold foil on the ring text, the inner ring and the symbol.
+- `07-last-bus-glow`: glow-in-the-dark ink on the stars, the moon and the headlamps.
+- `13-verified-rider-holo`: print on holographic vinyl, with white ink under the centre window so the words stay readable.
+- `09-my-stop`: matte writable laminate, so a ballpoint or marker takes. No gloss.
+- `08-hold-on` and `10-scan-ring` have inner cuts (the finger hole and the lens hole). Their cut files hold both paths.
+
+Same files as pack 01: `out/sticker-pack-2/<id>.pdf`, `cut/<id>-cut.svg`, `sheet-a4.pdf` with `cut/sheet-a4-cut.svg`, and `out/whatsapp-2/` with its own `tray.png`.
+
 ## Merch
+
+**Photos.** `out/merch/photo-tees.png`, `photo-tee-front.png`, `photo-street-team.png` and `photo-accessories.png` are photo-real renders built from the real print files, so they always match what goes to the printer. Use them for the store listing, socials and pitch decks. Before a big order, shoot real samples: the renders show the design, but not the exact fabric colour or how a print house's ink sits.
 
 | Item | Spec |
 |---|---|
@@ -92,7 +127,7 @@ Nothing leaves the browser: the generator runs offline.
 | Caps | Embroidered symbol on the front, "OWA O!" on the side |
 | Tote | Natural canvas, one colour: every stop, one tap |
 | Hand fan | 220 mm card on a wooden handle. Front: the lead line. Back: steps plus the QR. |
-| Pouch, wristband, lanyard, keyring, pin | See `out/merch/mock-accessories.png` |
+| Pouch, wristband, lanyard, keyring, pin | See `out/merch/photo-accessories.png` |
 
 ## Collateral
 
@@ -132,8 +167,19 @@ Nothing leaves the browser: the generator runs offline.
 ```bash
 node brand/launch/tools/render.mjs              # every piece
 node brand/launch/tools/render.mjs collateral   # one piece
-python3 -I brand/launch/tools/post.py           # cut lines and the WhatsApp pack (after the sticker pack)
+python3 -I brand/launch/tools/post.py           # cut lines and WhatsApp packs for both sticker packs
 ```
+
+The merch photos come from Blender's Python module (Cycles on the CPU, about 2 to 3 minutes a scene):
+
+```bash
+python3.13 -m venv ~/bl && ~/bl/bin/pip install bpy pillow opencv-python-headless scipy   # bpy needs the Python it was built for
+node brand/launch/tools/render.mjs merch                  # print files first
+~/bl/bin/python brand/launch/tools/merch3d/render.py      # every scene; or name some: tees tee-front street accessories
+QUICK=1 ~/bl/bin/python brand/launch/tools/merch3d/render.py tees   # small, fast preview (*-quick.png, don't commit)
+```
+
+Texture maps are cached in `out/merch/.build/` (ignored by git). Delete a file there to rebuild it after changing a print file.
 
 The renderer uses the Playwright and Chromium already on the machine. `post.py` needs `opencv-python-headless` and Pillow. Every artboard is a `<section data-name>` in `pieces/*.html`. Open a piece in a browser to see it, or add `?only=<name>` to see one artboard alone.
 

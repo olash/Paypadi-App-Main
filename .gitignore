@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 *.log
 !recovery/build-logs/*.log
+brand/launch/out/merch/.build/
+brand/launch/out/merch/*-quick.png
+__pycache__/

@@ -1,0 +1,135 @@
+[
+  {
+    "name": "01-road-certified",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 64.8,
+    "h_mm": 90.8
+  },
+  {
+    "name": "02-front-seat-chief",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 54.8,
+    "h_mm": 66.8
+  },
+  {
+    "name": "03-window-seat",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 86.8,
+    "h_mm": 54.8
+  },
+  {
+    "name": "04-third-mainland",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 108.8,
+    "h_mm": 44.8
+  },
+  {
+    "name": "05-day-one",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 52.8,
+    "h_mm": 62.8
+  },
+  {
+    "name": "06-5-30-crew",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 70.8,
+    "h_mm": 50.8
+  },
+  {
+    "name": "07-last-bus",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 66.8,
+    "h_mm": 62.8
+  },
+  {
+    "name": "08-hold-on",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 40.8,
+    "h_mm": 88.8
+  },
+  {
+    "name": "09-my-stop",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 84.8,
+    "h_mm": 52.8
+  },
+  {
+    "name": "10-scan-ring",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 48.8,
+    "h_mm": 48.8
+  },
+  {
+    "name": "11-i-dey-road",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 82.8,
+    "h_mm": 54.8
+  },
+  {
+    "name": "12-waka",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 90.8,
+    "h_mm": 46.8
+  },
+  {
+    "name": "13-verified-rider",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 72.8,
+    "h_mm": 48.8
+  },
+  {
+    "name": "14-amber-means-pay",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 44.8,
+    "h_mm": 90.8
+  },
+  {
+    "name": "01-road-certified-foil",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 64.8,
+    "h_mm": 90.8
+  },
+  {
+    "name": "07-last-bus-glow",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 66.8,
+    "h_mm": 62.8
+  },
+  {
+    "name": "13-verified-rider-holo",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 72.8,
+    "h_mm": 48.8
+  },
+  {
+    "name": "sheet-a4",
+    "kind": "print",
+    "bleed_mm": 3,
+    "w_mm": 216,
+    "h_mm": 303
+  },
+  {
+    "name": "sheet-a4-cutmask",
+    "kind": "sticker",
+    "bleed_mm": 0,
+    "w_mm": 216,
+    "h_mm": 303
+  }
+]
