@@ -13,6 +13,9 @@
     "ios": {
       "bundleIdentifier": "app.paypadi",
       "supportsTablet": false,
+      "associatedDomains": [
+        "applinks:paypadi-website-main.vercel.app"
+      ],
       "infoPlist": {
         "NSCameraUsageDescription": "Paypadi uses the camera to scan a driver's QR code so you can pay your fare.",
         "NSFaceIDUsageDescription": "Use Face ID to unlock Paypadi and approve payments.",
@@ -120,6 +123,23 @@
     },
     "android": {
       "package": "app.paypadi",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "paypadi-website-main.vercel.app",
+              "pathPrefix": "/pay"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/adaptive-monochrome.png",

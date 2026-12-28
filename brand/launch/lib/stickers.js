@@ -35,7 +35,7 @@
         ${D(5.2, 35.8, 12, C.amber, 59.6)}NO WAHALA.</text>
         <g transform="translate(5.4 43.4)"><g transform="scale(${4.2 / 142.297})">${window.PAYPADI_LOGO.lockup.paths.map((d) => `<path transform="translate(166.806 12.5)" fill="${C.ink}" d="${d}"/>`).join("")}</g></g>
         <line x1="70" y1="5.4" x2="70" y2="46.6" stroke="${C.cream}" stroke-width=".55" stroke-dasharray="1.5 1.3"/>
-        <g transform="translate(83.6 26) rotate(-90)">${D(0, 0, 9, C.amber, 38, 'text-anchor="middle"')}\u20A65 FLAT</text></g>`,
+        <g transform="translate(83.6 26) rotate(-90)">${D(0, 0, 9, C.amber, 38, 'text-anchor="middle"')}ONE TAP</text></g>`,
     },
     {
       id: "03-alert", title: "Alert don land.", line: "For drivers: the sound of a fare arriving.", w: 96, h: 30,
@@ -76,13 +76,13 @@
         ${[21, 75].map((x) => `<circle cx="${x}" cy="40" r="8.6" fill="${C.ink}" opacity=".9"/><circle cx="${x}" cy="40" r="7.2" fill="${C.ink}"/><circle cx="${x}" cy="40" r="3.4" fill="${C.cream}"/><circle cx="${x}" cy="40" r="1.2" fill="${C.ink}"/>`).join("")}`,
     },
     {
-      id: "06-flat-5", title: "\u20A65 flat. Every fare.", line: "The whole fee, said plainly. A market price tag.", w: 58, h: 58,
+      id: "06-sharp-sharp", title: "Sharp sharp.", line: "Paid before the bus moves. A market price tag with no price on it.", w: 58, h: 58,
       shape: (() => { const n = 22, R = 29, r = 26.8, cx = 29, cy = 29; let d = ""; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, am = ((i - 0.5) / n) * Math.PI * 2 - Math.PI / 2; const p = [cx + r * Math.cos(a), cy + r * Math.sin(a)], m = [cx + (R + 2.2) * Math.cos(am), cy + (R + 2.2) * Math.sin(am)]; d += i === 0 ? `M${p[0].toFixed(2)},${p[1].toFixed(2)}` : `Q${m[0].toFixed(2)},${m[1].toFixed(2)} ${p[0].toFixed(2)},${p[1].toFixed(2)}`; } return d + "Z"; })(),
       art: `<rect width="58" height="58" fill="${C.amber}"/>
         <circle cx="29" cy="29" r="22.4" fill="none" stroke="${C.ink}" stroke-width=".55" stroke-dasharray="1.2 1"/>
-        ${D(29, 19.6, 6, C.ink, 20, 'text-anchor="middle"')}FLAT</text>
-        ${X(29.6, 36.8, 18, C.ink, 32, 'text-anchor="middle"')}\u20A65</text>
-        ${A(29, 43.6, 3.2, C.ink, 700, 'text-anchor="middle" letter-spacing=".45"')}EVERY FARE</text>`,
+        ${D(29, 25.2, 9, C.ink, 34, 'text-anchor="middle"')}SHARP</text>
+        ${D(29, 35.6, 9, C.ink, 34, 'text-anchor="middle" style="font-variation-settings:\'ELSH\' 100"')}SHARP</text>
+        ${A(29, 43.2, 3, C.ink, 700, 'text-anchor="middle" letter-spacing=".4"')}PAID IN ONE TAP</text>`,
     },
     {
       id: "07-any-stop", title: "Any stop. One tap.", line: "A destination board, minus the shouting.", w: 100, h: 22,

@@ -22,7 +22,7 @@
   //    exists only so tools/post.py can trace the kiss-cut lines.
   (function sheet() {
     const W = 210, H = 297, M = 9, top = 33, bottom = H - 16, gap = 4.6;
-    const order = ["02-no-change", "05-danfo", "01-mark", "03-alert", "04-owa", "08-conductor", "09-scan-am", "10-every-fare", "11-keke", "12-gate-to-class", "06-flat-5", "14-born-on-the-danfo", "07-any-stop", "13-no-story"];
+    const order = ["02-no-change", "05-danfo", "01-mark", "03-alert", "04-owa", "08-conductor", "09-scan-am", "10-every-fare", "11-keke", "12-gate-to-class", "06-sharp-sharp", "14-born-on-the-danfo", "07-any-stop", "13-no-story"];
     const base = order.map((id) => LIST.find((s) => s.id === id));
     function pack(k) {
       const rows = [[]]; let x = 0, rowH = 0, y = top;

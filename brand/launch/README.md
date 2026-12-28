@@ -53,7 +53,7 @@ Before printing in volume, field-test the Pidgin lines with 10 drivers and 10 ri
 
 ## In-cab QR stickers
 
-Four formats share one layout: the lockup, "₦5 flat fee", **Scan to pay**, the steps (Open Paypadi → Pay → Scan), the route band, the QR, the cab number (40 pt or larger, per the guidelines), the driver's first name, and the check line "Before you pay, check the app shows Emeka · CAB-045". That last line is the defence against someone sticking their own code over a driver's: the app shows the name and cab number after every scan.
+Four formats share one layout: the lockup, a "No change needed" tag, **Scan to pay**, the steps (Open Paypadi → Pay → Scan), the route band, the QR, the cab number (40 pt or larger, per the guidelines), the driver's first name, and the check line "Before you pay, check the app shows Emeka · CAB-045". That last line is the defence against someone sticking their own code over a driver's: the app shows the name and cab number after every scan.
 
 | Format | Size | Where |
 |---|---|---|
@@ -122,9 +122,10 @@ Nothing leaves the browser: the generator runs offline.
 ## Things to check before launch
 
 1. **The sticker law.** I couldn't verify a report that Lagos restricts slogans and stickers on commercial vehicles. So the kit keeps everything inside the bus, and the decal sits on the inside of the glass. Ask LASG/LAMATA and the park unions (NURTW/RTEAN) before putting anything on the outside. The kit uses no state or LAMATA marks.
-2. **A web link in the QR.** Today the code holds `paypadi://pay?u=…`. A phone camera can't open that if the app isn't installed. An `https://` link that opens the app when it's there, and the store page when it isn't, would turn every sticker into a download point. That needs Universal Links / App Links on the website and a matching change in `app/lib/qr.ts`.
+2. **The pay link in the QR.** Each sticker holds `https://paypadi-website-main.vercel.app/pay?u=<driver id>`. A phone camera opens it in Paypadi when the app is installed. Without the app it opens the website's `/pay` page, which offers the download, so every sticker is also a download point. This needs an app build that includes the web-link setup in `app.json`, and the Android fingerprint in the website's `.well-known/assetlinks.json`; see the website README. The scanner still reads the older `paypadi://pay?u=…` codes. **Settle the final domain before a big print run.** If it changes, change `PAY_HOST` in `lib/cab-sticker.js` and `PAY_LINK_HOSTS` in `app/lib/qr.ts` together, and keep the old domain serving `/pay` for stickers already in cabs.
 3. **The download address.** QRs on merch and collateral point to `https://paypadi-website-main.vercel.app`. If the domain changes, update `SITE` in `pieces/merch.html` and `pieces/collateral.html`, and the URL in `email/signature.html`, then re-render.
-4. **Promises in the copy.** "₦5 flat", "drivers get every naira", "the 11pm payout" and "₦6 SMS alerts" come from the brand guidelines. If pricing changes, search this folder and re-render.
+4. **No prices on branding.** Fees and prices stay off every branded piece: stickers, merch, flyers, posters, social and store graphics. The app shows the fee before each payment. The copy leans on no cash, no change, one tap, and drivers getting the full fare.
+5. **Promises in the copy.** "Drivers get every naira" and "the 11pm payout" come from the brand guidelines. If either changes, search this folder and re-render.
 
 ## Rebuilding
 

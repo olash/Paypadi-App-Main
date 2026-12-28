@@ -191,6 +191,7 @@ Paypadi talks like a helpful friend at the cab park: short sentences, everyday w
 - Contractions are fine (you’re, can’t, don’t). No exclamation marks in errors.
 - Naira as ₦ with thousands separators (₦1,000); “commuter” and “driver” for the two roles; “wallet”, “top up”, “payout” for money movement.
 - Tab names are one word: Home, Pay, Receive, History, Settings.
+- No prices or fees on branded pieces (stickers, merch, flyers, posters, social, store graphics). Sell the benefit: no cash, no change, one tap, the driver gets the full fare. The app shows the fee before each payment.
 
 ## UI components
 
@@ -330,7 +331,7 @@ Every printed or shared piece uses amber, ink and the stripe, with one message s
 
 | Item | Size | Layout | Rules |
 | --- | --- | --- | --- |
-| Driver QR sticker | A6, 105 × 148 mm vinyl | Amber header (“Scan to pay your fare”), white QR panel, cab number, driver name, “Open Paypadi → Pay → Scan” | QR always ink on white, never on amber; cab number in Archivo Expanded, at least 40 pt; state “₦5 flat fee” on the front; laminate against sun and rain |
+| Driver QR sticker | A6, 105 × 148 mm vinyl | Amber header (“Scan to pay your fare”), white QR panel, cab number, driver name, “Open Paypadi → Pay → Scan” | QR always ink on white, never on amber; cab number in Archivo Expanded, at least 40 pt; no prices or fees on the sticker; laminate against sun and rain |
 | Posters | A2 / A3 portrait | Amber rider poster; photo-led driver recruitment poster | One message per poster; stripe across the middle; logo top or bottom; a QR or a clear next step |
 | Business cards | 85 × 55 mm | Front: the symbol on amber with the stripe. Back: cream, name in Archivo Expanded, role, contacts, lockup | Replace the sample name and details before printing |
 | Social posts | 1080 × 1080 px | Amber for riders, ink for drivers, photos with a stripe band for place | One idea per post, set big |

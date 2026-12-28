@@ -55,7 +55,7 @@
       ${A(180, 34, 22, C.ink, 700, 'text-anchor="middle" letter-spacing="3"')}ASK ME ABOUT</text>
       ${D(180, 118, 90, C.ink, 340, 'text-anchor="middle"')}PAYPADI</text>
       <rect x="-30" y="140" width="420" height="72" fill="${C.ink}"/>
-      ${D(180, 192, 42, C.amber, 320, 'text-anchor="middle"')}\u20A65 FLAT. EVERY FARE.</text>
+      ${D(180, 192, 42, C.amber, 320, 'text-anchor="middle"')}ONE TAP. EVERY FARE.</text>
       ${A(18, 266, 21, C.ink, 700)}Riders:</text>
       ${A(18, 292, 17, C.ink, 500)}pay any danfo,</text>
       ${A(18, 314, 17, C.ink, 500)}keke or cab in one tap.</text>
@@ -109,7 +109,7 @@
       ${step(1, "Get Paypadi", 60)}${step(2, "Top up from any bank", 71)}${step(3, "Scan the code in the bus", 82)}
       <rect x="72" y="94" width="76" height="76" rx="6" fill="#FFFFFF"/>${q.svg}
       ${A(110, 182, 7, C.cream, 700, 'text-anchor="middle" letter-spacing="1"')}SCAN TO GET THE APP</text>
-      ${A(110, 194, 6, C.amber, 600, 'text-anchor="middle"')}\u20A65 flat fee. Drivers get every naira.</text>`);
+      ${A(110, 194, 6, C.amber, 600, 'text-anchor="middle"')}No cash. No change. Drivers get every naira.</text>`);
   }
 
   /** Driver waist pouch, 180 x 70 mm front print. Two colours on ink: amber + cream. */

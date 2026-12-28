@@ -1,7 +1,9 @@
 /* In-cab QR stickers. One builder, used by pieces/cab-stickers.html (samples)
    and cab-stickers/generator.html (a print run for real drivers).
 
-   The QR always encodes the app's driver payload: paypadi://pay?u=<driver user id>
+   The QR always encodes the driver's pay link: https://<PAY_HOST>/pay?u=<driver user id>.
+   A phone camera opens it in the app, or on the website's download page without it.
+   PAY_HOST must match PAY_LINK_HOSTS[0] in app/lib/qr.ts.
    (see app/lib/qr.ts). Never put anything else in it, or the app's scanner will refuse it.
 
    Formats (trim sizes, all with 3 mm bleed):
@@ -25,7 +27,8 @@
   }
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const payload = (id) => `paypadi://pay?u=${String(id).toLowerCase()}`;
+  const PAY_HOST = "paypadi-website-main.vercel.app";
+  const payload = (id) => `https://${PAY_HOST}/pay?u=${String(id).toLowerCase()}`;
 
   /** Same rule as app/lib/format.ts isCabNumber, so a sticker never shows a number the app rejects. */
   function cabOk(cab) {
@@ -49,8 +52,9 @@
   const route = (d) => (d.route ? String(d.route).split(/\s*[•·|,;]\s*/).filter(Boolean) : null) || window.K.STOPS;
   const at = (v) => `calc(${BLEED}mm + ${v}mm)`;
 
-  const fee = (h, bg = C.ink, fg = C.amber) =>
-    `<div style="height:${h}mm;padding:0 ${h * 0.42}mm;border-radius:${h}mm;background:${bg};color:${fg};display:flex;align-items:center;font-weight:700;font-size:${h * 0.5}mm;letter-spacing:.04em;white-space:nowrap">\u20A65 FLAT FEE</div>`;
+  /** Top-right pill. Benefits only: prices and fees stay off branded pieces. */
+  const tag = (h, bg = C.ink, fg = C.amber) =>
+    `<div style="height:${h}mm;padding:0 ${h * 0.42}mm;border-radius:${h}mm;background:${bg};color:${fg};display:flex;align-items:center;font-weight:700;font-size:${h * 0.5}mm;letter-spacing:.04em;white-space:nowrap">NO CHANGE NEEDED</div>`;
   const steps = (size) =>
     `<div style="font-weight:600;font-size:${size}mm;display:flex;align-items:center;gap:${size * 0.55}mm;white-space:nowrap">Open Paypadi <span style="font-weight:700">\u2192</span> Pay <span style="font-weight:700">\u2192</span> Scan</div>`;
   /** Anti-tamper line: the app shows the driver's name and cab number after a scan.
@@ -68,7 +72,7 @@
     return `
 <section class="art" data-kind="print" data-bleed="${BLEED}" data-name="${esc(d.file || "seat")}" style="width:${105 + 2 * BLEED}mm;height:${148 + 2 * BLEED}mm;background:${C.amber}">
   <div style="position:absolute;left:${at(7)};top:${at(7.4)};height:6mm">${window.K.lockup(C.ink)}</div>
-  <div style="position:absolute;right:${at(7)};top:${at(7.6)}">${fee(5.6)}</div>
+  <div style="position:absolute;right:${at(7)};top:${at(7.6)}">${tag(5.6)}</div>
   <div class="danfo" data-fit style="position:absolute;left:${at(6.4)};width:92.2mm;top:${at(18.2)};font-size:15.4mm;word-spacing:.12em">Scan to pay</div>
   <div style="position:absolute;left:${at(7)};top:${at(33.2)}">${steps(3.7)}</div>
   ${band(41, 8.6, d, 3.3)}
@@ -87,7 +91,7 @@
   <div class="band" style="top:${at(60)};bottom:0;font-size:3.4mm;padding-left:${BLEED + 72}mm;padding-bottom:${BLEED}mm">${rows}${rows}</div>
   <div style="position:absolute;left:${at(7)};top:${at(7)};width:60mm;height:60mm;background:${C.white};border-radius:2.4mm;overflow:hidden">${q.svg}</div>
   <div style="position:absolute;left:${at(75)};top:${at(7.6)};height:5.6mm">${window.K.lockup(C.ink)}</div>
-  <div style="position:absolute;right:${at(7)};top:${at(7.6)}">${fee(5.6)}</div>
+  <div style="position:absolute;right:${at(7)};top:${at(7.6)}">${tag(5.6)}</div>
   <div class="danfo" data-fit style="position:absolute;left:${at(74.4)};width:129mm;top:${at(15.4)};font-size:13.4mm;word-spacing:.12em">Scan to pay</div>
   <div style="position:absolute;left:${at(75)};top:${at(28.4)}">${steps(3.4)}</div>
   <div style="position:absolute;left:${at(75)};top:${at(35.2)};font-weight:600;font-size:2.5mm">Can\u2019t scan? Type the cab number. \u00B7 ${esc(owner(d))}</div>
@@ -101,7 +105,7 @@
     return `
 <section class="art" data-kind="print" data-bleed="${BLEED}" data-name="${esc(d.file || "small")}" style="width:${74 + 2 * BLEED}mm;height:${105 + 2 * BLEED}mm;background:${C.amber}">
   <div style="position:absolute;left:${at(5.5)};top:${at(5.8)};height:4.6mm">${window.K.lockup(C.ink)}</div>
-  <div style="position:absolute;right:${at(5.5)};top:${at(5.6)}">${fee(4.8)}</div>
+  <div style="position:absolute;right:${at(5.5)};top:${at(5.6)}">${tag(4.8)}</div>
   <div class="danfo" data-fit style="position:absolute;left:${at(5)};width:64mm;top:${at(14.6)};font-size:11mm;word-spacing:.12em">Scan to pay</div>
   ${band(25.6, 6.4, d, 2.5)}
   <div style="position:absolute;left:${at(12)};top:${at(34.6)};width:50mm;height:50mm;background:${C.white};border-radius:2mm;overflow:hidden">${q.svg}</div>
@@ -130,7 +134,7 @@
     </g>
     <circle cx="${c}" cy="${c}" r="${R - 2.6}" fill="none" stroke="${C.ink}" stroke-width=".6"/>
     <text font-family="Danfo" font-size="7.6" fill="${C.ink}" text-anchor="middle" letter-spacing=".3" word-spacing="1.4"><textPath href="#arcTop-${id}" startOffset="50%">PAY WITH PAYPADI</textPath></text>
-    <text font-family="Archivo" font-weight="700" font-size="3.6" fill="${C.ink}" text-anchor="middle" letter-spacing=".55"><textPath href="#arcBot-${id}" startOffset="50%">\u20A65 FLAT \u00B7 NO CHANGE NEEDED</textPath></text>
+    <text font-family="Archivo" font-weight="700" font-size="3.6" fill="${C.ink}" text-anchor="middle" letter-spacing=".55"><textPath href="#arcBot-${id}" startOffset="50%">NO CASH \u00B7 NO CHANGE NEEDED</textPath></text>
     <g transform="translate(${c - 6.2} ${c - 24.6}) scale(.124)">${window.K.symbolPaths(C.ink)}</g>
   </svg>
   <div class="x" data-fit style="position:absolute;left:${b + 12}mm;width:${2 * R - 24}mm;top:${c - 4.9}mm;font-size:9.4mm;color:${C.amber};text-align:center">${esc(String(d.cab).toUpperCase())}</div>

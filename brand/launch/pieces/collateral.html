@@ -83,7 +83,7 @@ function screen(name, w, h, body, bg = C.amber) {
 const BODY_STEPS = (where = "bus") => [
   ["Top up from any bank.", ["Your wallet has its own account number.", "Send money from any bank app. It lands in seconds."]],
   [`Scan the code in the ${where}.`, ["Or type the cab number. Check the driver\u2019s", "name on your screen, then confirm."]],
-  ["Pay \u20A65 flat. That\u2019s all.", ["The fee shows before you confirm. The driver", "gets the full fare. You get a receipt."]],
+  ["Confirm. That\u2019s it.", ["The driver gets the full fare at once.", "You get a receipt for every ride."]],
 ];
 
 function commuterFront({ withQr = false } = {}) {
@@ -96,9 +96,9 @@ function commuterFront({ withQr = false } = {}) {
       { t: "NO WAHALA.", w: 130, fill: C.amber, band: { fill: C.ink, pad: [7.4, 7.4], x: -10, w: 170 } },
     ])}
     ${follow("cf", 13, para(["Pay your ride", "in one tap."], { y: 6.9, size: 10, lh: 1.2, font: "Archivo Expanded", fill: C.ink }), 9)}
-    ${follow("cf", 44, para(withQr ? ["Scan the code in any Paypadi bus,", "or type the cab number.", "\u20A65 flat fee, shown before you pay."] : ["Scan the code in any Paypadi bus, or type", "the cab number. \u20A65 flat fee, shown before you pay."], { size: 3.6, lh: 1.42, weight: 500 }), 9)}
+    ${follow("cf", 44, para(withQr ? ["Scan the code in any Paypadi bus,", "or type the cab number.", "No cash. No change. No story."] : ["Scan the code in any Paypadi bus, or type", "the cab number. No cash, no change, no story."], { size: 3.6, lh: 1.42, weight: 500 }), 9)}
     ${withQr ? `${qr(106, 146, 32)}${text("SCAN TO GET THE APP", { x: 122, y: 183.6, size: 2.4, weight: 700, ls: 0.4, anchor: "middle" })}`
-      : `<g transform="translate(103 141) rotate(9) scale(.62)">${sticker("06-flat-5")}</g>`}
+      : `<g transform="translate(103 141) rotate(9) scale(.62)">${sticker("06-sharp-sharp")}</g>`}
     <rect x="-10" y="192" width="170" height="30" fill="${C.ink}"/>
     ${stopsRow(9, 202.8, 3.1, C.amber)}`;
 }
@@ -129,7 +129,7 @@ function driverFront({ poster = false } = {}) {
       { t: "LANDS", w: 84, fill: C.amber },
       { t: "IN FULL.", w: 108, fill: C.amber },
     ])}
-    ${follow("df", 12, para(["Riders pay the \u20A65.", "You get every naira."], { y: 4.4, size: 6.2, lh: 1.3, font: "Archivo Expanded", fill: C.cream }), 9)}
+    ${follow("df", 12, para(["Paid in seconds.", "Every naira is yours."], { y: 4.4, size: 6.2, lh: 1.3, font: "Archivo Expanded", fill: C.cream }), 9)}
     ${follow("df", 36, ["A push alert the second a fare lands", "Withdraw any time, or take the 11pm payout", "Free to join. Free to receive."].map((l, i) =>
       `<g transform="translate(0 ${i * 6.6})"><rect x="0" y="-2.5" width="3.2" height=".72" fill="${C.amber}"/><rect x="0" y="-1.3" width="3.2" height=".72" fill="${C.amber}"/>${text(l, { x: 5.4, size: 3.3, fill: C.cream, weight: 500 })}</g>`).join(""), 9)}
     <rect x="9" y="162.4" width="${poster ? 74 : 62}" height="10.6" rx="5.3" fill="${C.amber}"/>
@@ -147,7 +147,7 @@ function driverBack() {
     ], { x: 9, y: 42, body: "#3B2F1F", rule: "rgba(26,23,20,.25)" })}
     <rect x="9" y="124" width="130" height="50" rx="3.4" fill="${C.ink}"/>
     ${text("What you get", { x: 16, y: 134, size: 4.4, weight: 700, fill: C.amber })}
-    ${["Every fare in full. Riders pay the \u20A65 fee.", "A push alert the second a fare lands.", "Withdraw any time, or take the 11pm payout.", "SMS alerts if you want them, at \u20A66 each."].map((l, i) =>
+    ${["Every fare in full, straight to your wallet.", "A push alert the second a fare lands.", "Withdraw any time, or take the 11pm payout.", "Payouts go to your own bank account."].map((l, i) =>
       `<rect x="16" y="${139.6 + i * 7.6}" width="3" height=".7" fill="${C.amber}"/><rect x="16" y="${140.8 + i * 7.6}" width="3" height=".7" fill="${C.amber}"/>${text(l, { x: 21.4, y: 141.8 + i * 7.6, size: 3.3, fill: C.cream, weight: 500 })}`).join("")}
     ${lock(9, 184, 6.2, C.ink)}
     ${para(["Questions? Ask the Paypadi", "team at your park."], { x: 9, y: 198, size: 3.2, weight: 500 })}
@@ -167,7 +167,7 @@ function campusFront({ withQr = false } = {}) {
     ${stack("cp2", 9, 90, 0, [{ t: "ONE TAP.", w: 130, fill: C.ink }])}
     ${follow("cp2", 11, stopsRow(0, 0, 3.4, C.ink, CAMPUS), 9)}
     ${follow("cp2", 25, para(["Pay campus cabs", "and keke without", "hunting for change."], { y: 5, size: 5.4, lh: 1.3, font: "Archivo Expanded" }), 9)}
-    ${follow("cp2", 56, para(["Top up from any bank app.", "Scan the code in the cab, or type", "the cab number. \u20A65 flat fee."], { size: 3.5, lh: 1.42, weight: 500 }), 9)}
+    ${follow("cp2", 56, para(["Top up from any bank app.", "Scan the code in the cab, or type", "the cab number. No change needed."], { size: 3.5, lh: 1.42, weight: 500 }), 9)}
     ${withQr ? `${qr(106, 150, 32)}${text("SCAN TO GET THE APP", { x: 122, y: 187.6, size: 2.4, weight: 700, ls: 0.4, anchor: "middle" })}`
       : `<g transform="translate(106 151) rotate(-7) scale(.5)">${sticker("09-scan-am")}</g>`}
     <rect x="-10" y="194" width="170" height="30" fill="${C.ink}"/>
@@ -185,7 +185,7 @@ print("card-a6-howto-front", 105, 148, `
     { t: "PAY AM.", w: 91, fill: C.amber, band: { fill: C.ink, pad: [5.4, 5.4], x: -10, w: 125 } },
     { t: "WAKA.", w: 62, fill: C.ink },
   ])}
-  ${follow("ca", 10, para(["Scan the code in the bus, pay \u20A65 flat,", "get down at your stop. No change needed."], { size: 3.1, lh: 1.45, weight: 500 }), 7)}
+  ${follow("ca", 10, para(["Scan the code in the bus, confirm,", "get down at your stop. No change needed."], { size: 3.1, lh: 1.45, weight: 500 }), 7)}
   <rect x="-10" y="134" width="125" height="24" fill="${C.ink}"/>
   ${stopsRow(7, 142.6, 2.6, C.amber)}`);
 print("card-a6-howto-back", 105, 148, `
@@ -193,7 +193,7 @@ print("card-a6-howto-back", 105, 148, `
   ${steps([
     ["Top up from any bank.", ["Your wallet has its own account number."]],
     ["Scan the code in the bus.", ["Or type the cab number on the sticker."]],
-    ["Check the name. Confirm.", ["\u20A65 flat. The driver gets the full fare."]],
+    ["Check the name. Confirm.", ["The driver gets the full fare at once."]],
   ], { x: 7, y: 25, k: 0.86, width: 91 })}
   ${trustBox(7, 76, 91, ["<tspan font-weight=\"700\">Check the name before you pay.</tspan>", "If it doesn\u2019t match the cab, don\u2019t pay."], { size: 2.8 })}
   <rect x="7" y="96" width="91" height=".4" fill="${C.ink}"/>
@@ -220,7 +220,7 @@ print("rollup-850x2000", 850, 2000, `
   ${follow("ru", 300, steps(BODY_STEPS(), { k: 6.6, width: 740, body: "#3B2F1F", rule: "rgba(26,23,20,.25)" }), 56)}
   ${qr(470, 1500, 320)}
   ${para(["Scan to get", "Paypadi."], { x: 56, y: 1560, size: 44, lh: 1.25, font: "Archivo Expanded" })}
-  ${para(["App Store and Google Play.", "\u20A65 flat fee. Drivers get every naira."], { x: 56, y: 1700, size: 20, lh: 1.45, weight: 500 })}
+  ${para(["App Store and Google Play.", "No cash. No change. Drivers get every naira."], { x: 56, y: 1700, size: 20, lh: 1.45, weight: 500 })}
   <rect x="-10" y="1850" width="870" height="170" fill="${C.ink}"/>`, { bleed: 5 });
 
 // ======================= SOCIAL =======================
@@ -232,7 +232,7 @@ screen("ig-post-launch-1080x1350", 1080, 1350, `
     { t: "LAND.", w: 640, fill: C.ink },
     { t: "PAY YOUR RIDE IN ONE TAP.", w: 952, fill: C.amber, band: { fill: C.ink, pad: [40, 40], x: 0, w: 1080 } },
   ])}
-  ${follow("ig1", 76, para(["Danfo, keke and campus cabs.", "Scan the code, pay \u20A65 flat, waka."], { size: 36, lh: 1.4, weight: 600 }), 68)}
+  ${follow("ig1", 76, para(["Danfo, keke and campus cabs.", "Scan the code, pay, waka."], { size: 36, lh: 1.4, weight: 600 }), 68)}
   <g transform="translate(470 962) rotate(-4) scale(5.6)">${sticker("05-danfo")}</g>
   <rect y="1236" width="1080" height="114" fill="${C.ink}"/>
   ${stopsRow(68, 1304, 30, C.amber)}`);
@@ -241,7 +241,7 @@ screen("ig-post-how-1080x1350", 1080, 1350, `
   ${stack("h1", 64, 96, 0, [{ t: "SCAN AM.", w: 952, fill: C.ink }])}
   ${follow("h1", 50, text("1 \u00B7 Scan the code in the bus, or type the cab number.", { size: 32, weight: 600, fill: C.ink }), 68)}
   ${stack("h2", 64, 546, 0, [{ t: "PAY AM.", w: 820, fill: C.amber }])}
-  ${follow("h2", 50, text("2 \u00B7 \u20A65 flat. The driver gets the full fare.", { size: 32, weight: 600, fill: C.cream }), 68)}
+  ${follow("h2", 50, text("2 \u00B7 Confirm. The driver gets the full fare.", { size: 32, weight: 600, fill: C.cream }), 68)}
   ${stack("h3", 64, 996, 0, [{ t: "WAKA.", w: 640, fill: C.ink }])}
   ${follow("h3", 50, text("3 \u00B7 Get down at your stop. Your receipt is in the app.", { size: 32, weight: 600, fill: C.ink }), 68)}
   ${lock(776, 1262, 40, C.ink)}`, C.cream);
@@ -250,7 +250,7 @@ screen("ig-post-drivers-1080x1350", 1080, 1350, `
   ${lock(72, 74, 44, C.cream)}
   ${text("FOR DRIVERS", { x: 1008, y: 106, size: 26, weight: 700, ls: 3, anchor: "end", fill: C.amber })}
   ${stack("ig3", 64, 210, 26, [{ t: "ALERT", w: 600, fill: C.amber }, { t: "DON LAND.", w: 952, fill: C.cream }])}
-  ${follow("ig3", 62, para(["Every fare lands in full.", "Riders pay the \u20A65."], { y: 36, size: 50, lh: 1.25, font: "Archivo Expanded", fill: C.cream }), 68)}
+  ${follow("ig3", 62, para(["Every fare lands in full.", "In seconds."], { y: 36, size: 50, lh: 1.25, font: "Archivo Expanded", fill: C.cream }), 68)}
   ${follow("ig3", 250, para(["Join at the park, or download", "Paypadi and choose Driver."], { size: 32, lh: 1.4, weight: 500, fill: "#CFC7BE" }), 68)}`, C.ink);
 screen("story-launch-1080x1920", 1080, 1920, `
   ${lock(80, 250, 46, C.ink)}
@@ -277,7 +277,7 @@ screen("play-feature-1024x500", 1024, 500, `
   ${sym(560, -70, 640, C.ink)}
   ${lock(72, 150, 62, C.ink)}
   ${para(["Pay your ride", "in one tap."], { x: 72, y: 300, size: 52, lh: 1.22, font: "Archivo Expanded" })}
-  ${text("Danfo \u00B7 keke \u00B7 campus cabs \u00B7 \u20A65 flat", { x: 74, y: 424, size: 24, weight: 600 })}`);
+  ${text("Danfo \u00B7 keke \u00B7 campus cabs \u00B7 one tap", { x: 74, y: 424, size: 24, weight: 600 })}`);
 
 // Email signature logo: shown at 140 x 26, drawn at 2x for sharp screens.
 screen("email-logo-280x52", 280, 52, `${lock(0, 4, 44, C.ink)}`, "#FFFFFF");
